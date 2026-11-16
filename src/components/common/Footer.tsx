@@ -1,4 +1,5 @@
 import React from 'react';
+import { motion } from 'framer-motion';
 import { Mail, ArrowUp, Code2, Globe } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { siteConfig } from '../../config/siteConfig';
@@ -25,6 +26,15 @@ export const Footer: React.FC = () => {
     smoothScrollTo(id, 80);
   };
 
+  const autoRotate = (duration: number = 7) => ({
+    animate: { rotate: 360 },
+    transition: {
+      repeat: Infinity,
+      duration,
+      ease: 'linear' as const,
+    },
+  });
+
   return (
     <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
@@ -32,9 +42,14 @@ export const Footer: React.FC = () => {
           {/* Brand Info */}
           <div className="md:col-span-2 space-y-4">
             <div className="flex items-center gap-2.5">
-              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-sm tracking-wider shadow-sm">
+              {/* Auto-rotating PT monogram badge */}
+              <motion.div
+                {...autoRotate(12)}
+                whileHover={{ scale: 1.1 }}
+                className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-sm tracking-wider shadow-sm cursor-pointer origin-center"
+              >
                 {siteConfig.personal.initials}
-              </div>
+              </motion.div>
               <span className="text-lg font-bold text-slate-900 dark:text-white">
                 {siteConfig.personal.name}
               </span>
@@ -45,40 +60,73 @@ export const Footer: React.FC = () => {
             <p className="text-xs text-slate-500 dark:text-slate-500 max-w-md">
               Undergraduate at {siteConfig.personal.education}. Focused on full-stack architecture, clean code standards, and production-ready digital applications.
             </p>
+
+            {/* Social Icons Strip with Auto-Rotation */}
             <div className="flex items-center gap-3 pt-2">
+              {/* GitHub */}
               <a
                 href={siteConfig.social.github}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub profile"
-                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors"
+                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors group"
               >
-                <GithubIcon className="w-4 h-4" />
+                <motion.div
+                  {...autoRotate(8)}
+                  whileHover={{ scale: 1.25 }}
+                  className="flex items-center justify-center origin-center"
+                >
+                  <GithubIcon className="w-4 h-4" />
+                </motion.div>
               </a>
+
+              {/* LinkedIn */}
               <a
                 href={siteConfig.social.linkedin}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
-                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors"
+                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors group"
               >
-                <LinkedinIcon className="w-4 h-4" />
+                <motion.div
+                  {...autoRotate(9)}
+                  whileHover={{ scale: 1.25 }}
+                  className="flex items-center justify-center origin-center"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                </motion.div>
               </a>
+
+              {/* Email */}
               <a
                 href={siteConfig.social.email}
                 aria-label="Send direct email"
-                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors"
+                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors group"
               >
-                <Mail className="w-4 h-4" />
+                <motion.div
+                  {...autoRotate(7.5)}
+                  whileHover={{ scale: 1.25 }}
+                  className="flex items-center justify-center origin-center"
+                >
+                  <Mail className="w-4 h-4" />
+                </motion.div>
               </a>
+
+              {/* Mosh Automation Live */}
               <a
                 href="https://moshautomation.com"
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="Live Mosh Automation project"
-                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors"
+                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors group"
               >
-                <Globe className="w-4 h-4" />
+                <motion.div
+                  {...autoRotate(10)}
+                  whileHover={{ scale: 1.25 }}
+                  className="flex items-center justify-center origin-center"
+                >
+                  <Globe className="w-4 h-4" />
+                </motion.div>
               </a>
             </div>
           </div>
@@ -122,9 +170,14 @@ export const Footer: React.FC = () => {
                 <a
                   href={siteConfig.resume.downloadPath}
                   download={siteConfig.resume.fileName}
-                  className="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-medium hover:underline pt-1"
+                  className="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-medium hover:underline pt-1 group"
                 >
-                  <Code2 className="w-3.5 h-3.5" />
+                  <motion.div
+                    {...autoRotate(6)}
+                    className="flex items-center justify-center origin-center"
+                  >
+                    <Code2 className="w-3.5 h-3.5" />
+                  </motion.div>
                   <span>Download Resume PDF</span>
                 </a>
               </li>
@@ -146,7 +199,12 @@ export const Footer: React.FC = () => {
             className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group cursor-pointer"
           >
             <span>Back to top</span>
-            <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
+            <motion.div
+              {...autoRotate(5)}
+              className="flex items-center justify-center origin-center"
+            >
+              <ArrowUp className="w-3.5 h-3.5 text-blue-600 dark:text-blue-400" />
+            </motion.div>
           </button>
         </div>
       </div>
