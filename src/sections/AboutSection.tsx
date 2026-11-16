@@ -74,7 +74,7 @@ export const AboutSection: React.FC = () => {
                 <strong className="text-slate-900 dark:text-white font-semibold">
                   Bannari Amman Institute of Technology
                 </strong>{' '}
-                with a strong academic foundation (8.0 CGPA) and a dedicated passion for modern software engineering. My technical journey began with algorithmic problem-solving in C++ and Python, which laid the bedrock for understanding time complexities, memory models, and clean program design.
+                with a strong academic foundation (8.06 CGPA) and a dedicated passion for modern software engineering. My technical journey began with algorithmic problem-solving in C++ and Python, which laid the bedrock for understanding time complexities, memory models, and clean program design.
               </p>
 
               <p className="text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
@@ -105,7 +105,7 @@ export const AboutSection: React.FC = () => {
               <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-4 border-t border-slate-100 dark:border-slate-800 text-center">
                 <div className="p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/60">
                   <div className="text-xl sm:text-2xl font-extrabold text-blue-600 dark:text-blue-400">
-                    8.0
+                    8.06
                   </div>
                   <div className="text-[11px] font-semibold text-slate-500">B.Tech CGPA</div>
                 </div>

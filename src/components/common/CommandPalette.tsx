@@ -13,6 +13,7 @@ import {
   ExternalLink,
   Laptop,
 } from 'lucide-react';
+import { smoothScrollTo } from '../../utils/scroll';
 import { siteConfig } from '../../config/siteConfig';
 
 interface CommandPaletteProps {
@@ -54,11 +55,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
   const scrollTo = (id: string) => {
     onClose();
     setTimeout(() => {
-      const el = document.getElementById(id);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }, 100);
+      smoothScrollTo(id, 80);
+    }, 120);
   };
 
   const commands: CommandItem[] = [

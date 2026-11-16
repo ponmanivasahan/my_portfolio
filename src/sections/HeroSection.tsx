@@ -10,6 +10,7 @@ import {
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../components/common/Icons';
 import { siteConfig } from '../config/siteConfig';
+import { smoothScrollTo } from '../utils/scroll';
 
 export const HeroSection: React.FC = () => {
   const titles = [
@@ -113,13 +114,13 @@ export const HeroSection: React.FC = () => {
               transition={{ duration: 0.5, delay: 0.4 }}
               className="flex flex-wrap items-center justify-center lg:justify-start gap-3.5 pt-2"
             >
-              <a
-                href="#projects"
-                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-95 shadow-md shadow-blue-500/20 transition-all group"
+              <button
+                onClick={() => smoothScrollTo('projects', 80)}
+                className="inline-flex items-center gap-2 px-6 py-3.5 rounded-2xl text-sm font-semibold text-white bg-blue-600 hover:bg-blue-700 active:scale-95 shadow-md shadow-blue-500/20 transition-all group cursor-pointer"
               >
                 <span>View Projects</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </a>
+              </button>
 
               <a
                 href={siteConfig.resume.downloadPath}
@@ -130,12 +131,12 @@ export const HeroSection: React.FC = () => {
                 <span>Download Resume</span>
               </a>
 
-              <a
-                href="#contact"
-                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              <button
+                onClick={() => smoothScrollTo('contact', 80)}
+                className="inline-flex items-center gap-2 px-5 py-3.5 rounded-2xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               >
                 <span>Contact Me</span>
-              </a>
+              </button>
             </motion.div>
 
             {/* Social Links & Verified Badges */}

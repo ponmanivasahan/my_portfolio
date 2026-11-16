@@ -2,6 +2,7 @@ import React from 'react';
 import { Mail, ArrowUp, Code2, Globe } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from './Icons';
 import { siteConfig } from '../../config/siteConfig';
+import { smoothScrollTo } from '../../utils/scroll';
 
 export const Footer: React.FC = () => {
   const scrollToTop = () => {
@@ -9,15 +10,20 @@ export const Footer: React.FC = () => {
   };
 
   const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Academic Work', href: '#academic' },
-    { name: 'Developer Journey', href: '#journey' },
-    { name: 'Education', href: '#education' },
-    { name: 'GitHub Sync', href: '#github' },
-    { name: 'Contact Form', href: '#contact' },
+    { name: 'About', href: '#about', id: 'about' },
+    { name: 'Skills', href: '#skills', id: 'skills' },
+    { name: 'Projects', href: '#projects', id: 'projects' },
+    { name: 'Academic Work', href: '#academic', id: 'academic' },
+    { name: 'Developer Journey', href: '#journey', id: 'journey' },
+    { name: 'Education', href: '#education', id: 'education' },
+    { name: 'GitHub Sync', href: '#github', id: 'github' },
+    { name: 'Contact Form', href: '#contact', id: 'contact' },
   ];
+
+  const handleLinkClick = (e: React.MouseEvent, id: string) => {
+    e.preventDefault();
+    smoothScrollTo(id, 80);
+  };
 
   return (
     <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 transition-colors">
@@ -85,12 +91,12 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm">
               {navLinks.slice(0, 4).map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  <button
+                    onClick={(e) => handleLinkClick(e, link.id)}
+                    className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-left cursor-pointer"
                   >
                     {link.name}
-                  </a>
+                  </button>
                 </li>
               ))}
             </ul>
@@ -104,12 +110,12 @@ export const Footer: React.FC = () => {
             <ul className="space-y-2 text-sm">
               {navLinks.slice(4).map((link) => (
                 <li key={link.name}>
-                  <a
-                    href={link.href}
-                    className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  <button
+                    onClick={(e) => handleLinkClick(e, link.id)}
+                    className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors text-left cursor-pointer"
                   >
                     {link.name}
-                  </a>
+                  </button>
                 </li>
               ))}
               <li>
@@ -137,7 +143,7 @@ export const Footer: React.FC = () => {
 
           <button
             onClick={scrollToTop}
-            className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group"
+            className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group cursor-pointer"
           >
             <span>Back to top</span>
             <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
