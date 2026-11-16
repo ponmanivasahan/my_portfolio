@@ -1,0 +1,89 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R /F2 6 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 4460 >>
+stream
+BT /F2 20 Tf 50 740 Td (PONMANIVASAHAN T) Tj ET
+BT /F1 11 Tf 50 724 Td (Full Stack Developer | Software Engineer | Problem Solver) Tj ET
+BT /F1 9 Tf 50 710 Td (Email: vasupks01@gmail.com  |  Location: Tamil Nadu, India  |  GitHub: github.com/ponmanivasahan) Tj ET
+1 w 50 702 m 562 702 l S
+BT /F2 12 Tf 50 686 Td (PROFESSIONAL SUMMARY) Tj ET
+0.5 w 50 682 m 562 682 l S
+BT /F1 9 Tf 50 668 Td (Full-Stack Developer and B.Tech student at Bannari Amman Institute of Technology (CGPA: 8.0). Experienced in) Tj ET
+BT /F1 9 Tf 50 656 Td (building and deploying production SaaS applications including Mosh Automation (moshautomation.com) with customer) Tj ET
+BT /F1 9 Tf 50 644 Td (portals, Razorpay payment gateway, automated PDF billing, and REST APIs. Ranked 70th in CCBP 4.0 DSA Challenge.) Tj ET
+BT /F2 12 Tf 50 624 Td (EDUCATION) Tj ET
+0.5 w 50 620 m 562 620 l S
+BT /F2 10 Tf 50 606 Td (Bannari Amman Institute of Technology (BIT)) Tj ET
+BT /F1 9 Tf 440 606 Td (Tamil Nadu, India) Tj ET
+BT /F1 9 Tf 50 594 Td (Bachelor of Technology (B.Tech) - CGPA: 8.0 / 10.0) Tj ET
+BT /F1 8.5 Tf 50 582 Td (Relevant Coursework: Data Structures & Algorithms, OOP, Database Systems (MySQL), Web Tech, Software Engineering) Tj ET
+BT /F2 12 Tf 50 562 Td (TECHNICAL SKILLS) Tj ET
+0.5 w 50 558 m 562 558 l S
+BT /F2 9 Tf 50 544 Td (Languages:) Tj ET
+BT /F1 9 Tf 125 544 Td (C++, Python, JavaScript (ES6+), TypeScript, Dart) Tj ET
+BT /F2 9 Tf 50 532 Td (Frontend:) Tj ET
+BT /F1 9 Tf 125 532 Td (React.js, Tailwind CSS, HTML5, CSS3, Bootstrap, Responsive UI) Tj ET
+BT /F2 9 Tf 50 520 Td (Backend & DB:) Tj ET
+BT /F1 9 Tf 125 520 Td (Node.js, Express.js, REST APIs, MySQL, Relational Schema Design) Tj ET
+BT /F2 9 Tf 50 508 Td (Mobile & Cloud:) Tj ET
+BT /F1 9 Tf 125 508 Td (Flutter, Android Studio, Vercel Deployment, Git & GitHub) Tj ET
+BT /F2 9 Tf 50 496 Td (Core Concepts:) Tj ET
+BT /F1 9 Tf 125 496 Td (Payment Integration (Razorpay), JWT Authentication, PDF Invoice Generation, DSA) Tj ET
+BT /F2 12 Tf 50 476 Td (PRODUCTION & FEATURED PROJECTS) Tj ET
+0.5 w 50 472 m 562 472 l S
+BT /F2 10 Tf 50 458 Td (Mosh Automation - Industrial Water & Pump Automation Platform) Tj ET
+BT /F1 9 Tf 420 458 Td (Live: moshautomation.com) Tj ET
+BT /F1 8.5 Tf 50 446 Td (Tech: React.js, Node.js, Express.js, MySQL, REST APIs, Razorpay, PDF Generation) Tj ET
+BT /F1 9 Tf 60 434 Td (- Architected full-stack commercial platform for IoT water monitoring and motor pump automation.) Tj ET
+BT /F1 9 Tf 60 422 Td (- Built customer self-service portal, dynamic quotation calculator, and automated PDF invoice generation.) Tj ET
+BT /F1 9 Tf 60 410 Td (- Integrated Razorpay checkout with secure webhook confirmations and admin inventory management.) Tj ET
+BT /F2 10 Tf 50 392 Td (Tripzo / Transport Management System) Tj ET
+BT /F1 9 Tf 460 392 Td (In Progress) Tj ET
+BT /F1 8.5 Tf 50 380 Td (Tech: Flutter, Dart, Node.js, Express.js, MySQL, QR Scanning, OTP Auth) Tj ET
+BT /F1 9 Tf 60 368 Td (- Developing a fleet booking and driver transit workflow mobile application.) Tj ET
+BT /F1 9 Tf 60 356 Td (- Implemented OTP attendance verification, QR ticket validation, and automated duty schedule dispatches.) Tj ET
+BT /F2 10 Tf 50 338 Td (AI Telecaller & Speech Agent) Tj ET
+BT /F1 9 Tf 420 338 Td (Concept / Prototype) Tj ET
+BT /F1 8.5 Tf 50 326 Td (Tech: React.js, Node.js, Python, PyTorch, MySQL, WebSockets) Tj ET
+BT /F1 9 Tf 60 314 Td (- Researched conversational speech pipeline for automated telecalling campaigns and transcription telemetry.) Tj ET
+BT /F2 12 Tf 50 294 Td (ACADEMIC PROJECTS & PROBLEM SOLVING) Tj ET
+0.5 w 50 290 m 562 290 l S
+BT /F1 9 Tf 50 276 Td (- Implemented custom Python Stack & Queue, Singly/Doubly Linked Lists, and Graph BFS/DFS traversal engines.) Tj ET
+BT /F1 9 Tf 50 264 Td (- Built Student Grade Management System, Phone Directory Indexer, and SHA-256 Digital Signature Generator.) Tj ET
+BT /F1 9 Tf 50 252 Td (- Solved 50+ algorithmic challenges focusing on time/space complexity optimization.) Tj ET
+BT /F2 12 Tf 50 232 Td (ACHIEVEMENTS & CERTIFICATIONS) Tj ET
+0.5 w 50 228 m 562 228 l S
+BT /F1 9 Tf 50 214 Td (- CCBP 4.0 DSA Challenge: Achieved 70th Rank among thousands of participating developers.) Tj ET
+BT /F1 9 Tf 50 202 Td (- HTML Growth Cycle Certification: Validated web standards, structural accessibility, and semantic DOM.) Tj ET
+BT /F1 9 Tf 50 190 Td (- Deployed Commercial SaaS: Successfully launched and maintaining moshautomation.com in production.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000251 00000 n 
+0000004763 00000 n 
+0000004833 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+4908
+%%EOF

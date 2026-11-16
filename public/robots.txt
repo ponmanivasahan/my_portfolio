@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://ponmanivasahan.vercel.app/sitemap.xml

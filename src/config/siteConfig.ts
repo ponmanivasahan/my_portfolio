@@ -1,0 +1,47 @@
+export const siteConfig = {
+  personal: {
+    name: 'Ponmanivasahan T',
+    shortName: 'Ponmanivasahan',
+    initials: 'T',
+    title: 'Full Stack Developer | Software Developer | Problem Solver',
+    tagline: 'Turning Ideas Into Real-World Digital Solutions.',
+    bio: 'B.Tech student at Bannari Amman Institute of Technology with a deep drive for full-stack engineering, scalable system architecture, and real-world problem solving. Experienced in building production web applications, automated business platforms, mobile workflows, and exploring AI-assisted concepts.',
+    email: 'vasupks01@gmail.com',
+    location: 'Tamil Nadu, India',
+    education: 'Bannari Amman Institute of Technology',
+    status: 'Available for Opportunities',
+    currentlyLearning: 'Advanced React, AI Integration & Architecture',
+    avatarUrl: 'https://avatars.githubusercontent.com/u/230948020?v=4',
+  },
+  social: {
+    github: 'https://github.com/ponmanivasahan',
+    linkedin: 'https://www.linkedin.com/in/ponmanivasahan/',
+    email: 'mailto:vasupks01@gmail.com',
+  },
+  seo: {
+    title: 'Ponmanivasahan T | Full Stack Developer & Software Engineer',
+    description: 'Personal developer portfolio of Ponmanivasahan T – Full Stack Developer, Software Engineer, and Problem Solver from Bannari Amman Institute of Technology. Showcasing real-world deployed platforms like Mosh Automation, Tripzo, and technical engineering milestones.',
+    siteUrl: 'https://ponmanivasahan.vercel.app',
+    keywords: [
+      'Ponmanivasahan',
+      'Ponmanivasahan T',
+      'Full Stack Developer',
+      'Software Developer',
+      'React Developer',
+      'Mosh Automation',
+      'Bannari Amman Institute of Technology',
+      'Node.js',
+      'TypeScript',
+      'Portfolio',
+    ],
+  },
+  emailjs: {
+    serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || '',
+    templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '',
+    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '',
+  },
+  resume: {
+    fileName: 'Ponmanivasahan_T_Resume.pdf',
+    downloadPath: '/resume.pdf',
+  },
+};

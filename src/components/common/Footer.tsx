@@ -1,0 +1,149 @@
+import React from 'react';
+import { Mail, ArrowUp, Code2, Globe } from 'lucide-react';
+import { GithubIcon, LinkedinIcon } from './Icons';
+import { siteConfig } from '../../config/siteConfig';
+
+export const Footer: React.FC = () => {
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
+  const navLinks = [
+    { name: 'About', href: '#about' },
+    { name: 'Skills', href: '#skills' },
+    { name: 'Projects', href: '#projects' },
+    { name: 'Academic Work', href: '#academic' },
+    { name: 'Developer Journey', href: '#journey' },
+    { name: 'Education', href: '#education' },
+    { name: 'GitHub Sync', href: '#github' },
+    { name: 'Contact Form', href: '#contact' },
+  ];
+
+  return (
+    <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
+        <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
+          {/* Brand Info */}
+          <div className="md:col-span-2 space-y-4">
+            <div className="flex items-center gap-2.5">
+              <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-500 flex items-center justify-center text-white font-extrabold text-sm tracking-wider shadow-sm">
+                {siteConfig.personal.initials}
+              </div>
+              <span className="text-lg font-bold text-slate-900 dark:text-white">
+                {siteConfig.personal.name}
+              </span>
+            </div>
+            <p className="text-sm text-slate-600 dark:text-slate-400 max-w-md leading-relaxed">
+              &quot;{siteConfig.personal.tagline}&quot;
+            </p>
+            <p className="text-xs text-slate-500 dark:text-slate-500 max-w-md">
+              Undergraduate at {siteConfig.personal.education}. Focused on full-stack architecture, clean code standards, and production-ready digital applications.
+            </p>
+            <div className="flex items-center gap-3 pt-2">
+              <a
+                href={siteConfig.social.github}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile"
+                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors"
+              >
+                <GithubIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={siteConfig.social.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile"
+                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors"
+              >
+                <LinkedinIcon className="w-4 h-4" />
+              </a>
+              <a
+                href={siteConfig.social.email}
+                aria-label="Send direct email"
+                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+              </a>
+              <a
+                href="https://moshautomation.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Live Mosh Automation project"
+                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors"
+              >
+                <Globe className="w-4 h-4" />
+              </a>
+            </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-4">
+              Explore Portfolio
+            </h3>
+            <ul className="space-y-2 text-sm">
+              {navLinks.slice(0, 4).map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          {/* Additional Sections */}
+          <div>
+            <h3 className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white mb-4">
+              Work & Credentials
+            </h3>
+            <ul className="space-y-2 text-sm">
+              {navLinks.slice(4).map((link) => (
+                <li key={link.name}>
+                  <a
+                    href={link.href}
+                    className="text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+                  >
+                    {link.name}
+                  </a>
+                </li>
+              ))}
+              <li>
+                <a
+                  href={siteConfig.resume.downloadPath}
+                  download={siteConfig.resume.fileName}
+                  className="inline-flex items-center gap-1.5 text-blue-600 dark:text-blue-400 font-medium hover:underline pt-1"
+                >
+                  <Code2 className="w-3.5 h-3.5" />
+                  <span>Download Resume PDF</span>
+                </a>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom bar */}
+        <div className="mt-12 pt-8 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+          <p className="flex items-center gap-1">
+            Built with React 19, TypeScript, Vite & Tailwind CSS by{' '}
+            <span className="font-semibold text-slate-700 dark:text-slate-300">
+              {siteConfig.personal.name}
+            </span>
+          </p>
+
+          <button
+            onClick={scrollToTop}
+            className="flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:text-blue-600 dark:hover:text-blue-400 transition-colors group"
+          >
+            <span>Back to top</span>
+            <ArrowUp className="w-3.5 h-3.5 group-hover:-translate-y-0.5 transition-transform" />
+          </button>
+        </div>
+      </div>
+    </footer>
+  );
+};
