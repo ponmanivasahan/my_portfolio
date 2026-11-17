@@ -41,7 +41,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
 
   return (
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto font-bold">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -57,71 +57,71 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.95, y: 20 }}
           transition={{ duration: 0.25 }}
-          className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-3xl shadow-2xl border border-slate-200 dark:border-slate-800 overflow-y-auto z-10 flex flex-col"
+          className="relative w-full max-w-3xl max-h-[90vh] bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 overflow-y-auto z-10 flex flex-col font-bold"
         >
           {/* Header */}
-          <div className="sticky top-0 z-10 flex items-start justify-between p-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-800">
+          <div className="sticky top-0 z-10 flex items-start justify-between p-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 gap-2">
             <div>
               <div className="flex items-center gap-2 mb-2">
                 <span
-                  className={`text-xs font-semibold px-2.5 py-0.5 rounded-full border ${getStatusBadge(
+                  className={`text-xs font-bold px-2.5 py-0.5 rounded-full border ${getStatusBadge(
                     project.status
                   )}`}
                 >
                   {project.status === 'Completed' ? 'Deployed & Live' : project.status}
                 </span>
-                <span className="text-xs uppercase tracking-wider text-slate-500 font-medium">
+                <span className="text-xs uppercase tracking-wider text-slate-500 font-bold">
                   {project.category}
                 </span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">
+              <h3 className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
                 {project.title}
               </h3>
-              <p className="text-sm text-slate-600 dark:text-slate-400 mt-1">
+              <p className="text-sm font-bold text-slate-600 dark:text-slate-400 mt-1">
                 {project.subtitle}
               </p>
             </div>
             <button
               onClick={onClose}
-              className="p-2 rounded-xl text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+              className="p-2 rounded-xl text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
             >
               <X className="w-5 h-5" />
             </button>
           </div>
 
           {/* Body */}
-          <div className="p-6 sm:p-8 space-y-8">
+          <div className="p-6 sm:p-8 space-y-4">
             {/* Overview */}
             <div>
-              <h4 className="text-xs uppercase tracking-wider font-bold text-slate-400 dark:text-slate-500 mb-2">
+              <h4 className="text-xs uppercase tracking-wider font-black text-slate-500 dark:text-slate-400 mb-2">
                 Project Overview
               </h4>
-              <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="text-sm sm:text-base font-bold text-slate-700 dark:text-slate-300 leading-relaxed">
                 {project.longDescription || project.description}
               </p>
             </div>
 
             {/* Problem & Solution */}
             {(project.problem || project.solution) && (
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                 {project.problem && (
                   <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
-                    <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-semibold text-sm mb-2">
+                    <div className="flex items-center gap-2 text-rose-600 dark:text-rose-400 font-bold text-sm mb-2">
                       <AlertTriangle className="w-4 h-4" />
                       <span>The Problem</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 leading-relaxed">
                       {project.problem}
                     </p>
                   </div>
                 )}
                 {project.solution && (
                   <div className="p-4 rounded-2xl bg-blue-50/60 dark:bg-blue-950/30 border border-blue-100 dark:border-blue-900/50">
-                    <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-semibold text-sm mb-2">
+                    <div className="flex items-center gap-2 text-blue-600 dark:text-blue-400 font-bold text-sm mb-2">
                       <CheckCircle className="w-4 h-4" />
                       <span>The Solution</span>
                     </div>
-                    <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 leading-relaxed">
                       {project.solution}
                     </p>
                   </div>
@@ -132,15 +132,15 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
             {/* Key Features */}
             {project.features && project.features.length > 0 && (
               <div>
-                <h4 className="text-xs uppercase tracking-wider font-bold text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
+                <h4 className="text-xs uppercase tracking-wider font-black text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
                   <CheckCircle className="w-4 h-4 text-emerald-500" />
                   <span>Key Architecture & Features</span>
                 </h4>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {project.features.map((feature, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800"
+                      className="flex items-start gap-2 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-800/40 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-blue-600 dark:bg-blue-400 mt-2 shrink-0" />
                       <span>{feature}</span>
@@ -153,11 +153,11 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
             {/* My Contribution */}
             {project.myContribution && (
               <div className="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40">
-                <h4 className="text-xs uppercase tracking-wider font-bold text-indigo-700 dark:text-indigo-400 mb-2 flex items-center gap-2">
+                <h4 className="text-xs uppercase tracking-wider font-black text-indigo-700 dark:text-indigo-400 mb-2 flex items-center gap-2">
                   <UserCheck className="w-4 h-4" />
                   <span>My Engineering Contribution</span>
                 </h4>
-                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 leading-relaxed">
                   {project.myContribution}
                 </p>
               </div>
@@ -165,7 +165,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
 
             {/* Tech Stack */}
             <div>
-              <h4 className="text-xs uppercase tracking-wider font-bold text-slate-400 dark:text-slate-500 mb-3 flex items-center gap-2">
+              <h4 className="text-xs uppercase tracking-wider font-black text-slate-500 dark:text-slate-400 mb-2 flex items-center gap-2">
                 <Layers className="w-4 h-4 text-blue-500" />
                 <span>Technologies & Libraries</span>
               </h4>
@@ -173,7 +173,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                 {project.technologies.map((tech) => (
                   <span
                     key={tech}
-                    className="px-3 py-1 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+                    className="px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
                   >
                     {tech}
                   </span>
@@ -184,10 +184,10 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
             {/* Challenges & Solutions */}
             {project.challenges && project.challenges.length > 0 && (
               <div>
-                <h4 className="text-xs uppercase tracking-wider font-bold text-slate-400 dark:text-slate-500 mb-2">
+                <h4 className="text-xs uppercase tracking-wider font-black text-slate-500 dark:text-slate-400 mb-2">
                   Technical Challenges & Optimizations
                 </h4>
-                <ul className="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                <ul className="space-y-1.5 text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400">
                   {project.challenges.map((ch, idx) => (
                     <li key={idx} className="flex items-start gap-2">
                       <span className="text-blue-500 font-bold shrink-0">•</span>
@@ -200,19 +200,19 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
           </div>
 
           {/* Footer Actions */}
-          <div className="sticky bottom-0 p-6 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
-            <div className="text-xs text-slate-500">
+          <div className="sticky bottom-0 p-6 bg-slate-50 dark:bg-slate-950 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2">
+            <div className="text-xs font-bold text-slate-500">
               {project.status === 'Completed'
                 ? 'Production deployment active'
                 : 'Project documentation & code view'}
             </div>
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2">
               {project.githubUrl && (
                 <a
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-colors"
                 >
                   <GithubIcon className="w-4 h-4" />
                   <span>GitHub Repository</span>
@@ -223,7 +223,7 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold text-white bg-blue-600 hover:bg-blue-700 shadow-sm shadow-blue-500/25 transition-colors"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors"
                 >
                   <ExternalLink className="w-4 h-4" />
                   <span>Visit Live Platform</span>

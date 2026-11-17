@@ -25,7 +25,7 @@ export const SetupSection: React.FC = () => {
   };
 
   return (
-    <section id="setup" className="py-20 bg-slate-50/50 dark:bg-slate-900/40 relative">
+    <section id="setup" className="py-20 bg-slate-50/50 dark:bg-slate-900/40 relative font-bold">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Workspace & Philosophy"
@@ -33,35 +33,35 @@ export const SetupSection: React.FC = () => {
           subtitle="My daily engineering workstation, productivity tools, and the guiding engineering principles that direct my architectural decisions."
         />
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-2">
           {/* Workstation & Setup */}
-          <div className="lg:col-span-5 space-y-6">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <div className="lg:col-span-5 space-y-2">
+            <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
               <Laptop className="w-5 h-5 text-blue-600 dark:text-blue-400" />
               <span>My Developer Setup</span>
             </h3>
 
-            <div className="space-y-4">
+            <div className="space-y-2">
               {developerSetup.map((category, idx) => (
                 <div
                   key={idx}
-                  className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm"
+                  className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold"
                 >
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">
+                  <h4 className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">
                     {category.category}
                   </h4>
-                  <div className="space-y-3">
+                  <div className="space-y-2">
                     {category.items.map((item, itemIdx) => (
                       <div key={itemIdx} className="space-y-1">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm font-bold text-slate-900 dark:text-slate-100">
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-sm font-black text-slate-900 dark:text-slate-100">
                             {item.name}
                           </span>
-                          <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                          <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                             {item.tag}
                           </span>
                         </div>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        <p className="text-xs font-bold text-slate-600 dark:text-slate-400 leading-relaxed">
                           {item.description}
                         </p>
                       </div>
@@ -73,13 +73,13 @@ export const SetupSection: React.FC = () => {
           </div>
 
           {/* Working Principles */}
-          <div className="lg:col-span-7 space-y-6">
-            <h3 className="text-xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+          <div className="lg:col-span-7 space-y-2">
+            <h3 className="text-xl font-black text-slate-900 dark:text-white flex items-center gap-2">
               <Compass className="w-5 h-5 text-indigo-600 dark:text-indigo-400" />
               <span>My Working Principles</span>
             </h3>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {workingPrinciples.map((principle, idx) => (
                 <motion.div
                   key={idx}
@@ -87,16 +87,16 @@ export const SetupSection: React.FC = () => {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.3, delay: idx * 0.05 }}
-                  className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between"
+                  className="p-5 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 transition-all flex flex-col justify-between font-bold"
                 >
                   <div>
                     <div className="p-2.5 rounded-2xl bg-slate-50 dark:bg-slate-800 w-fit mb-3">
                       {getPrincipleIcon(principle.icon)}
                     </div>
-                    <h4 className="text-sm sm:text-base font-bold text-slate-900 dark:text-white mb-2">
+                    <h4 className="text-sm sm:text-base font-black text-slate-900 dark:text-white mb-2">
                       {principle.title}
                     </h4>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    <p className="text-xs font-bold text-slate-600 dark:text-slate-400 leading-relaxed">
                       {principle.description}
                     </p>
                   </div>

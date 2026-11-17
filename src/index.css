@@ -11,8 +11,8 @@
     --color-surface-hover: #f8fafc;
     --color-border: #e2e8f0;
     --color-text-primary: #0f172a;
-    --color-text-secondary: #475569;
-    --color-text-muted: #64748b;
+    --color-text-secondary: #334155;
+    --color-text-muted: #475569;
     --color-brand-primary: #2563eb;
     --color-brand-accent: #3b82f6;
   }
@@ -25,10 +25,14 @@
     --color-surface-hover: #1e293b;
     --color-border: #1f293d;
     --color-text-primary: #f8fafc;
-    --color-text-secondary: #cbd5e1;
-    --color-text-muted: #94a3b8;
+    --color-text-secondary: #e2e8f0;
+    --color-text-muted: #cbd5e1;
     --color-brand-primary: #3b82f6;
     --color-brand-accent: #60a5fa;
+  }
+
+  *, ::before, ::after {
+    box-shadow: none !important;
   }
 
   html {
@@ -40,8 +44,13 @@
   body {
     background-color: var(--color-bg-primary);
     color: var(--color-text-primary);
+    font-weight: 700;
     transition: background-color 0.3s ease, color 0.3s ease;
     overflow-x: hidden;
+  }
+
+  p, span, a, button, input, textarea, label, li {
+    font-weight: 700;
   }
 
   ::selection {
@@ -65,18 +74,20 @@
   background: rgba(100, 116, 139, 0.7);
 }
 
-/* Glassmorphism helpers */
+/* Glassmorphism helpers - flat / no shadow */
 .glass {
   background: rgba(255, 255, 255, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: none !important;
 }
 .dark .glass {
   background: rgba(15, 23, 42, 0.85);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid rgba(31, 41, 61, 0.8);
+  box-shadow: none !important;
 }
 
 .glass-card {
@@ -84,12 +95,14 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(226, 232, 240, 0.8);
+  box-shadow: none !important;
 }
 .dark .glass-card {
   background: rgba(17, 24, 39, 0.75);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border: 1px solid rgba(31, 41, 61, 0.8);
+  box-shadow: none !important;
 }
 
 /* Dot grid background effect */

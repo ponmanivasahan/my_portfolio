@@ -6,7 +6,7 @@ import { Award, CheckCircle2, Sparkles } from 'lucide-react';
 
 export const JourneySection: React.FC = () => {
   return (
-    <section id="journey" className="py-20 bg-slate-50/60 dark:bg-slate-900/40 relative">
+    <section id="journey" className="py-20 bg-slate-50/60 dark:bg-slate-900/40 relative font-bold">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Evolution"
@@ -14,11 +14,11 @@ export const JourneySection: React.FC = () => {
           subtitle="From algorithmic problem solving and foundational programming to full-stack production deployments and intelligent systems."
         />
 
-        <div className="relative max-w-4xl mx-auto mt-12">
+        <div className="relative max-w-4xl mx-auto mt-8">
           {/* Vertical Timeline Center Line */}
           <div className="absolute left-4 sm:left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-gradient-to-b from-blue-500 via-indigo-500 to-sky-400 opacity-30" />
 
-          <div className="space-y-10 sm:space-y-12">
+          <div className="space-y-4">
             {journeyMilestones.map((milestone, idx) => {
               const isEven = idx % 2 === 0;
 
@@ -31,10 +31,10 @@ export const JourneySection: React.FC = () => {
                   transition={{ duration: 0.4, delay: idx * 0.05 }}
                   className={`relative flex flex-col sm:flex-row items-start ${
                     isEven ? 'sm:flex-row-reverse' : ''
-                  } gap-6 sm:gap-10`}
+                  } gap-2`}
                 >
                   {/* Timeline Node Dot */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center text-blue-600 dark:text-blue-400 shadow-md z-10">
+                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center text-blue-600 dark:text-blue-400 z-10 font-bold">
                     {milestone.highlight ? (
                       <Award className="w-4 h-4 text-amber-500" />
                     ) : (
@@ -45,41 +45,41 @@ export const JourneySection: React.FC = () => {
                   {/* Content Card */}
                   <div className="ml-12 sm:ml-0 sm:w-1/2">
                     <div
-                      className={`p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition-all ${
+                      className={`p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition-all font-bold ${
                         milestone.highlight
                           ? 'border-blue-300 dark:border-blue-700 ring-1 ring-blue-500/10'
                           : ''
                       }`}
                     >
                       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400">
+                        <span className="text-[11px] font-black uppercase tracking-wider text-blue-600 dark:text-blue-400">
                           {milestone.period}
                         </span>
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                           {milestone.category}
                         </span>
                       </div>
 
                       {milestone.highlight && (
-                        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-2">
+                        <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full text-xs font-black bg-amber-50 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-2">
                           <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                           <span>{milestone.highlight}</span>
                         </div>
                       )}
 
-                      <h3 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white mb-2">
+                      <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white mb-2">
                         {milestone.title}
                       </h3>
 
-                      <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+                      <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
                         {milestone.description}
                       </p>
 
-                      <div className="flex flex-wrap gap-1.5">
+                      <div className="flex flex-wrap gap-2">
                         {milestone.skillsLearned.map((skill) => (
                           <span
                             key={skill}
-                            className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                            className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200"
                           >
                             {skill}
                           </span>

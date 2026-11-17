@@ -15,7 +15,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({ achievement })
       viewport={{ once: true }}
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2 }}
-      className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 shadow-sm transition-all flex flex-col justify-between"
+      className="p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-all flex flex-col justify-between font-bold"
     >
       <div>
         <div className="flex items-center justify-between gap-2 mb-3">
@@ -29,24 +29,24 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({ achievement })
           )}
         </div>
 
-        <h3 className="text-lg font-bold text-slate-900 dark:text-white mb-1">
+        <h3 className="text-lg font-black text-slate-900 dark:text-white mb-1">
           {achievement.title}
         </h3>
 
-        <div className="flex items-center gap-2 text-xs font-medium text-slate-500 dark:text-slate-400 mb-3">
+        <div className="flex items-center gap-2 text-xs font-bold text-slate-500 dark:text-slate-400 mb-3">
           <ShieldCheck className="w-3.5 h-3.5 text-blue-500" />
           <span>{achievement.issuer}</span>
           <span>•</span>
           <span>{achievement.date}</span>
         </div>
 
-        <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
+        <p className="text-xs sm:text-sm font-bold text-slate-600 dark:text-slate-400 leading-relaxed mb-4">
           {achievement.description}
         </p>
       </div>
 
-      <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
-        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-semibold">
+      <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
+        <span className="text-[11px] text-emerald-600 dark:text-emerald-400 flex items-center gap-2 font-bold">
           <CheckCircle className="w-3.5 h-3.5" />
           Verified Credential
         </span>
@@ -56,7 +56,7 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({ achievement })
             href={achievement.verificationUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-blue-600 dark:text-blue-400 hover:underline"
+            className="inline-flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"
           >
             <span>View Link</span>
             <ExternalLink className="w-3.5 h-3.5" />

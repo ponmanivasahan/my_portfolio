@@ -24,7 +24,7 @@ export const SkillsSection: React.FC = () => {
       : skillsData.filter((s) => s.category === activeCategory);
 
   return (
-    <section id="skills" className="py-20 relative">
+    <section id="skills" className="py-20 relative font-bold">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <SectionHeading
           badge="Technical Skills"
@@ -33,15 +33,15 @@ export const SkillsSection: React.FC = () => {
         />
 
         {/* Category Filters */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-8">
           {categories.map((cat) => (
             <button
               key={cat.id}
               onClick={() => setActiveCategory(cat.id)}
-              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all duration-200 ${
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 cursor-pointer ${
                 activeCategory === cat.id
-                  ? 'bg-blue-600 text-white shadow-sm shadow-blue-500/25 scale-105'
-                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+                  ? 'bg-blue-600 text-white scale-105'
+                  : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
               }`}
             >
               {cat.label}
@@ -52,7 +52,7 @@ export const SkillsSection: React.FC = () => {
         {/* Skills Grid */}
         <motion.div
           layout
-          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4"
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2"
         >
           <AnimatePresence>
             {filteredSkills.map((skill) => (
@@ -62,14 +62,14 @@ export const SkillsSection: React.FC = () => {
         </motion.div>
 
         {/* Note on Transparency & Proficiency */}
-        <div className="mt-12 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
-          <div className="flex items-center gap-3">
+        <div className="mt-8 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-slate-400">
+          <div className="flex items-center gap-2">
             <span className="inline-block w-2.5 h-2.5 rounded-full bg-blue-500" />
             <span>
               <strong>Proficiency Levels:</strong> Core (Production/Daily Use), Advanced (Deep Conceptual & Architectural Mastery), Currently Learning (Active hands-on exploration).
             </span>
           </div>
-          <span className="italic text-slate-400">
+          <span className="italic text-slate-500">
             *No arbitrary or fake percentage bars.
           </span>
         </div>

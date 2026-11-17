@@ -44,20 +44,20 @@ export const SkillCard: React.FC<SkillCardProps> = ({ skill }) => {
     <motion.div
       whileHover={{ y: -3 }}
       transition={{ duration: 0.2 }}
-      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 hover:shadow-md transition-all group"
+      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-all group font-bold"
     >
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
           <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 group-hover:scale-105 transition-transform">
             {getCategoryIcon(skill.category)}
           </div>
-          <span className="text-sm font-bold text-slate-900 dark:text-white">
+          <span className="text-sm font-black text-slate-900 dark:text-white">
             {skill.name}
           </span>
         </div>
         {skill.level && (
           <span
-            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full border ${getLevelBadge(
+            className={`text-[10px] font-bold px-2 py-0.5 rounded-full border ${getLevelBadge(
               skill.level
             )}`}
           >
@@ -67,11 +67,11 @@ export const SkillCard: React.FC<SkillCardProps> = ({ skill }) => {
       </div>
 
       {skill.tags && (
-        <div className="flex flex-wrap gap-1 mt-2.5">
+        <div className="flex flex-wrap gap-2 mt-2">
           {skill.tags.map((tag) => (
             <span
               key={tag}
-              className="text-[10px] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-400"
+              className="text-[10px] font-bold px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800/80 text-slate-700 dark:text-slate-300"
             >
               {tag}
             </span>
