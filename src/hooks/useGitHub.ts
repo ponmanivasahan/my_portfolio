@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import type { GitHubRepo } from '../types';
+import { sanitizeUrl, sanitizeInput } from '../utils/security';
 
 const FALLBACK_REPOS: GitHubRepo[] = [
   {
@@ -116,16 +117,18 @@ export function useGitHub(username: string = 'ponmanivasahan') {
 
         if (reposData.status === 'fulfilled' && Array.isArray(reposData.value)) {
           const formatted = reposData.value.map((repo: any) => ({
-            id: repo.id,
-            name: repo.name,
-            description: repo.description,
-            html_url: repo.html_url,
-            homepage: repo.homepage,
-            language: repo.language,
-            stargazers_count: repo.stargazers_count || 0,
-            forks_count: repo.forks_count || 0,
-            updated_at: repo.updated_at,
-            topics: repo.topics || [],
+            id: Number(repo.id) || Math.floor(Math.random() * 100000),
+            name: sanitizeInput(String(repo.name || 'Untitled Project')),
+            description: repo.description ? sanitizeInput(String(repo.description)) : null,
+            html_url: sanitizeUrl(repo.html_url) || `https://github.com/${username}/${repo.name}`,
+            homepage: repo.homepage ? sanitizeUrl(repo.homepage) : null,
+            language: repo.language ? sanitizeInput(String(repo.language)) : null,
+            stargazers_count: typeof repo.stargazers_count === 'number' ? repo.stargazers_count : 0,
+            forks_count: typeof repo.forks_count === 'number' ? repo.forks_count : 0,
+            updated_at: typeof repo.updated_at === 'string' ? repo.updated_at : new Date().toISOString(),
+            topics: Array.isArray(repo.topics)
+              ? repo.topics.map((t: string) => sanitizeInput(String(t))).filter(Boolean)
+              : [],
           }));
           setRepos(formatted.length > 0 ? formatted : FALLBACK_REPOS);
         } else {

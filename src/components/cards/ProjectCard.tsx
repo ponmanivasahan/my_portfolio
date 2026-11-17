@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ExternalLink, ArrowRight, Sparkles } from 'lucide-react';
 import { GithubIcon } from '../common/Icons';
 import type { Project } from '../../types';
+import { sanitizeUrl } from '../../utils/security';
 
 interface ProjectCardProps {
   project: Project;
@@ -111,9 +112,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails
         </button>
 
         <div className="flex items-center gap-2">
-          {project.githubUrl && (
+          {sanitizeUrl(project.githubUrl) && (
             <a
-              href={project.githubUrl}
+              href={sanitizeUrl(project.githubUrl)!}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`GitHub repository for ${project.title}`}
@@ -122,9 +123,9 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails
               <GithubIcon className="w-4 h-4" />
             </a>
           )}
-          {project.liveUrl && (
+          {sanitizeUrl(project.liveUrl) && (
             <a
-              href={project.liveUrl}
+              href={sanitizeUrl(project.liveUrl)!}
               target="_blank"
               rel="noopener noreferrer"
               aria-label={`Live website for ${project.title}`}

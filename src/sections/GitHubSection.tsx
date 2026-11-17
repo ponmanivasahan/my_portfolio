@@ -5,6 +5,7 @@ import { useGitHub } from '../hooks/useGitHub';
 import { ExternalLink, Star, GitFork, RefreshCw, AlertCircle } from 'lucide-react';
 import { GithubIcon } from '../components/common/Icons';
 import { siteConfig } from '../config/siteConfig';
+import { sanitizeUrl } from '../utils/security';
 
 export const GitHubSection: React.FC = () => {
   const { repos, loading, error, repoCount } = useGitHub('ponmanivasahan');
@@ -104,7 +105,7 @@ export const GitHubSection: React.FC = () => {
                       {repo.name}
                     </span>
                     <a
-                      href={repo.html_url}
+                      href={sanitizeUrl(repo.html_url) || '#'}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="text-slate-500 hover:text-slate-800 dark:hover:text-slate-200 transition-colors"

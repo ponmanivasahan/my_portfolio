@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import React, { useState, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
 import emailjs from '@emailjs/browser';
 import {
   Mail,
@@ -10,19 +10,34 @@ import {
   Clock,
   Loader2,
   Copy,
+  ShieldCheck,
+  Info,
+  X,
 } from 'lucide-react';
 import { GithubIcon, LinkedinIcon } from '../components/common/Icons';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { siteConfig } from '../config/siteConfig';
 import { triggerConfetti } from '../utils/confetti';
+import {
+  sanitizeInput,
+  isValidEmail,
+  generateSubmissionFingerprint,
+} from '../utils/security';
 
 interface FormData {
   name: string;
   email: string;
   subject: string;
   message: string;
-  honeypot: string; // Spam protection
+  honeypot: string; // Spam bot trap
 }
+
+const COOLDOWN_SECONDS = 30;
+const MAX_NAME_LENGTH = 100;
+const MAX_EMAIL_LENGTH = 100;
+const MAX_SUBJECT_LENGTH = 150;
+const MAX_MESSAGE_LENGTH = 2000;
+const MIN_MESSAGE_LENGTH = 10;
 
 export const ContactSection: React.FC = () => {
   const [formData, setFormData] = useState<FormData>({
@@ -37,30 +52,104 @@ export const ContactSection: React.FC = () => {
   const [status, setStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [statusMessage, setStatusMessage] = useState('');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [cooldownRemaining, setCooldownRemaining] = useState(0);
+  const [showPrivacyModal, setShowPrivacyModal] = useState(false);
 
-  const validate = () => {
-    if (!formData.name.trim()) return 'Please enter your name.';
-    if (!formData.email.trim() || !/^\S+@\S+\.\S+$/.test(formData.email))
-      return 'Please enter a valid email address.';
-    if (!formData.subject.trim()) return 'Please enter a subject.';
-    if (formData.message.trim().length < 10)
-      return 'Message must be at least 10 characters long.';
+  // In-memory duplicate submission fingerprint cache
+  const lastSubmissionRef = useRef<{ fingerprint: string; timestamp: number } | null>(null);
+
+  // Handle countdown timer for cooldown
+  useEffect(() => {
+    if (cooldownRemaining <= 0) return;
+    const timer = setInterval(() => {
+      setCooldownRemaining((prev) => {
+        if (prev <= 1) {
+          clearInterval(timer);
+          return 0;
+        }
+        return prev - 1;
+      });
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [cooldownRemaining]);
+
+  const validate = (): string | null => {
+    const trimmedName = sanitizeInput(formData.name);
+    const trimmedEmail = sanitizeInput(formData.email);
+    const trimmedSubject = sanitizeInput(formData.subject);
+    const trimmedMessage = sanitizeInput(formData.message);
+
+    if (!trimmedName) return 'Please enter your full name.';
+    if (trimmedName.length > MAX_NAME_LENGTH) {
+      return `Name cannot exceed ${MAX_NAME_LENGTH} characters.`;
+    }
+
+    if (!trimmedEmail) return 'Please enter your email address.';
+    if (!isValidEmail(trimmedEmail)) {
+      return 'Please enter a valid email address (e.g. name@domain.com).';
+    }
+    if (trimmedEmail.length > MAX_EMAIL_LENGTH) {
+      return `Email cannot exceed ${MAX_EMAIL_LENGTH} characters.`;
+    }
+
+    if (!trimmedSubject) return 'Please enter a subject.';
+    if (trimmedSubject.length > MAX_SUBJECT_LENGTH) {
+      return `Subject cannot exceed ${MAX_SUBJECT_LENGTH} characters.`;
+    }
+
+    if (trimmedMessage.length < MIN_MESSAGE_LENGTH) {
+      return `Message must be at least ${MIN_MESSAGE_LENGTH} characters long.`;
+    }
+    if (trimmedMessage.length > MAX_MESSAGE_LENGTH) {
+      return `Message cannot exceed ${MAX_MESSAGE_LENGTH} characters.`;
+    }
+
     return null;
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
-    // Spam protection honeypot
+    // 1. Honeypot check (Automated spam bots populate hidden fields)
     if (formData.honeypot) {
-      console.warn('Spam submission detected');
+      console.warn('[Security] Automated spam submission intercepted by honeypot.');
+      // Silently discard without giving attackers clues
+      setStatus('success');
+      setStatusMessage('Thank you! Your message has been received.');
       return;
     }
 
+    // 2. Submission cooldown check
+    if (cooldownRemaining > 0) {
+      setStatus('error');
+      setStatusMessage(`Please wait ${cooldownRemaining}s before sending another message.`);
+      return;
+    }
+
+    // 3. Client-side input validation and sanitization
     const validationError = validate();
     if (validationError) {
       setStatus('error');
       setStatusMessage(validationError);
+      return;
+    }
+
+    const sanitizedPayload = {
+      name: sanitizeInput(formData.name),
+      email: sanitizeInput(formData.email),
+      subject: sanitizeInput(formData.subject),
+      message: sanitizeInput(formData.message),
+    };
+
+    // 4. Duplicate submission prevention
+    const currentFingerprint = generateSubmissionFingerprint(sanitizedPayload);
+    if (
+      lastSubmissionRef.current &&
+      lastSubmissionRef.current.fingerprint === currentFingerprint &&
+      Date.now() - lastSubmissionRef.current.timestamp < 120000 // 2 minutes window
+    ) {
+      setStatus('error');
+      setStatusMessage('Duplicate submission detected. This identical message has already been sent.');
       return;
     }
 
@@ -72,26 +161,32 @@ export const ContactSection: React.FC = () => {
 
     try {
       if (serviceId && templateId && publicKey) {
-        // Real EmailJS call
         await emailjs.send(
           serviceId,
           templateId,
           {
-            from_name: formData.name,
-            from_email: formData.email,
-            subject: formData.subject,
-            message: formData.message,
+            from_name: sanitizedPayload.name,
+            from_email: sanitizedPayload.email,
+            subject: sanitizedPayload.subject,
+            message: sanitizedPayload.message,
             to_name: siteConfig.personal.name,
           },
           publicKey
         );
       } else {
-        // Graceful fallback mode if user hasn't configured EmailJS keys in .env
+        // Fallback for development / mock preview without real EmailJS keys
         await new Promise((resolve) => setTimeout(resolve, 800));
         console.info(
-          'EmailJS environment variables not set. Form submission processed in client preview mode.'
+          '[Security] EmailJS environment variables not configured. Simulated secure dispatch in preview mode.'
         );
       }
+
+      // Mark successful submission
+      lastSubmissionRef.current = {
+        fingerprint: currentFingerprint,
+        timestamp: Date.now(),
+      };
+      setCooldownRemaining(COOLDOWN_SECONDS);
 
       setStatus('success');
       setStatusMessage(
@@ -99,8 +194,8 @@ export const ContactSection: React.FC = () => {
       );
       setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
       triggerConfetti();
-    } catch (err: any) {
-      console.error('EmailJS error:', err);
+    } catch (err: unknown) {
+      console.error('[EmailJS error]:', err);
       setStatus('error');
       setStatusMessage(
         'Unable to send message via automated service right now. Please email directly at vasupks01@gmail.com.'
@@ -230,6 +325,22 @@ export const ContactSection: React.FC = () => {
                   </a>
                 </div>
               </div>
+
+              {/* Privacy & Security Badge */}
+              <div className="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 font-bold">
+                <div className="flex items-center gap-1.5 text-emerald-600 dark:text-emerald-400">
+                  <ShieldCheck className="w-4 h-4" />
+                  <span>Encrypted SSL & Privacy Protected</span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setShowPrivacyModal(true)}
+                  className="flex items-center gap-1 hover:text-blue-600 dark:hover:text-blue-400 underline cursor-pointer"
+                >
+                  <Info className="w-3.5 h-3.5" />
+                  <span>Privacy Notice</span>
+                </button>
+              </div>
             </div>
           </motion.div>
 
@@ -246,27 +357,36 @@ export const ContactSection: React.FC = () => {
                 Send a Direct Message
               </h3>
 
-              <form onSubmit={handleSubmit} className="space-y-3 font-bold">
-                {/* Honeypot field hidden from users for spam protection */}
-                <input
-                  type="text"
-                  name="honeypot"
-                  value={formData.honeypot}
-                  onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}
-                  style={{ display: 'none' }}
-                  tabIndex={-1}
-                  autoComplete="off"
-                />
+              <form onSubmit={handleSubmit} className="space-y-3 font-bold" noValidate>
+                {/* Honeypot field (hidden from legitimate users, populated by naive bots) */}
+                <div className="hidden" aria-hidden="true">
+                  <label htmlFor="website_hp">Do not fill this field</label>
+                  <input
+                    id="website_hp"
+                    type="text"
+                    name="website_hp"
+                    value={formData.honeypot}
+                    onChange={(e) => setFormData({ ...formData, honeypot: e.target.value })}
+                    tabIndex={-1}
+                    autoComplete="off"
+                  />
+                </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   {/* Name Field */}
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                      Your Full Name <span className="text-red-500">*</span>
-                    </label>
+                    <div className="flex justify-between items-center">
+                      <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                        Your Full Name <span className="text-red-500">*</span>
+                      </label>
+                      <span className="text-[10px] text-slate-400">
+                        {formData.name.length}/{MAX_NAME_LENGTH}
+                      </span>
+                    </div>
                     <input
                       type="text"
                       required
+                      maxLength={MAX_NAME_LENGTH}
                       placeholder="e.g. Alex Morgan"
                       value={formData.name}
                       onChange={(e) => setFormData({ ...formData, name: e.target.value })}
@@ -276,12 +396,18 @@ export const ContactSection: React.FC = () => {
 
                   {/* Email Field */}
                   <div className="space-y-1">
-                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                      Your Email Address <span className="text-red-500">*</span>
-                    </label>
+                    <div className="flex justify-between items-center">
+                      <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                        Your Email Address <span className="text-red-500">*</span>
+                      </label>
+                      <span className="text-[10px] text-slate-400">
+                        {formData.email.length}/{MAX_EMAIL_LENGTH}
+                      </span>
+                    </div>
                     <input
                       type="email"
                       required
+                      maxLength={MAX_EMAIL_LENGTH}
                       placeholder="e.g. alex@example.com"
                       value={formData.email}
                       onChange={(e) => setFormData({ ...formData, email: e.target.value })}
@@ -292,12 +418,18 @@ export const ContactSection: React.FC = () => {
 
                 {/* Subject Field */}
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    Subject <span className="text-red-500">*</span>
-                  </label>
+                  <div className="flex justify-between items-center">
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                      Subject <span className="text-red-500">*</span>
+                    </label>
+                    <span className="text-[10px] text-slate-400">
+                      {formData.subject.length}/{MAX_SUBJECT_LENGTH}
+                    </span>
+                  </div>
                   <input
                     type="text"
                     required
+                    maxLength={MAX_SUBJECT_LENGTH}
                     placeholder="e.g. Software Engineering Opportunity / Project Inquiry"
                     value={formData.subject}
                     onChange={(e) => setFormData({ ...formData, subject: e.target.value })}
@@ -307,12 +439,18 @@ export const ContactSection: React.FC = () => {
 
                 {/* Message Field */}
                 <div className="space-y-1">
-                  <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
-                    Your Message <span className="text-red-500">*</span>
-                  </label>
+                  <div className="flex justify-between items-center">
+                    <label className="text-xs font-bold text-slate-700 dark:text-slate-300">
+                      Your Message <span className="text-red-500">*</span>
+                    </label>
+                    <span className="text-[10px] text-slate-400">
+                      {formData.message.length}/{MAX_MESSAGE_LENGTH}
+                    </span>
+                  </div>
                   <textarea
                     rows={5}
                     required
+                    maxLength={MAX_MESSAGE_LENGTH}
                     placeholder="Describe your project, opportunity, or questions in detail..."
                     value={formData.message}
                     onChange={(e) => setFormData({ ...formData, message: e.target.value })}
@@ -338,13 +476,18 @@ export const ContactSection: React.FC = () => {
                 {/* Submit button */}
                 <button
                   type="submit"
-                  disabled={loading}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl text-sm font-black text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.99] disabled:opacity-70 disabled:cursor-not-allowed transition-all cursor-pointer"
+                  disabled={loading || cooldownRemaining > 0}
+                  className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl text-sm font-black text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer"
                 >
                   {loading ? (
                     <>
                       <Loader2 className="w-4 h-4 animate-spin" />
                       <span>Sending Message...</span>
+                    </>
+                  ) : cooldownRemaining > 0 ? (
+                    <>
+                      <Clock className="w-4 h-4" />
+                      <span>Cooldown Active ({cooldownRemaining}s)</span>
                     </>
                   ) : (
                     <>
@@ -353,11 +496,67 @@ export const ContactSection: React.FC = () => {
                     </>
                   )}
                 </button>
+
+                <p className="text-[11px] text-center text-slate-400 dark:text-slate-500 font-bold pt-1">
+                  Protected with client validation, honeypot traps, and rate limiting cooldown.
+                </p>
               </form>
             </div>
           </motion.div>
         </div>
       </div>
+
+      {/* Privacy Notice Modal */}
+      <AnimatePresence>
+        {showPrivacyModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-6 sm:p-8 max-w-lg w-full shadow-none font-bold space-y-4"
+            >
+              <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
+                <div className="flex items-center gap-2 text-slate-900 dark:text-white">
+                  <ShieldCheck className="w-5 h-5 text-emerald-500" />
+                  <h4 className="text-lg font-black">Privacy Notice</h4>
+                </div>
+                <button
+                  onClick={() => setShowPrivacyModal(false)}
+                  className="p-1.5 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+                  aria-label="Close modal"
+                >
+                  <X className="w-5 h-5" />
+                </button>
+              </div>
+
+              <div className="space-y-3 text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+                <p>
+                  <strong>Data Minimization:</strong> This portfolio only collects your name, email address, subject, and message when you voluntarily submit the contact form.
+                </p>
+                <p>
+                  <strong>Purpose of Processing:</strong> Your submission is routed strictly to Ponmanivasahan T's personal developer inbox via EmailJS solely to respond to your inquiry or professional opportunity.
+                </p>
+                <p>
+                  <strong>No Tracking or Third-Party Profiling:</strong> We do not use tracking cookies, analytics pixels, or behavioral tracking scripts. No user credentials or session identifiers are stored in localStorage or cookies.
+                </p>
+                <p>
+                  <strong>Transmission Security:</strong> All form transmissions occur over encrypted TLS/HTTPS.
+                </p>
+              </div>
+
+              <div className="pt-2">
+                <button
+                  onClick={() => setShowPrivacyModal(false)}
+                  className="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 font-black text-xs hover:opacity-90 transition-opacity"
+                >
+                  Understood
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

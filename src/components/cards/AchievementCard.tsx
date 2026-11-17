@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Award, CheckCircle, ExternalLink, ShieldCheck } from 'lucide-react';
 import type { Achievement } from '../../types';
+import { sanitizeUrl } from '../../utils/security';
 
 interface AchievementCardProps {
   achievement: Achievement;
@@ -51,9 +52,9 @@ export const AchievementCard: React.FC<AchievementCardProps> = ({ achievement })
           Verified Credential
         </span>
 
-        {achievement.verificationUrl && (
+        {sanitizeUrl(achievement.verificationUrl) && (
           <a
-            href={achievement.verificationUrl}
+            href={sanitizeUrl(achievement.verificationUrl)!}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-xs font-bold text-blue-600 dark:text-blue-400 hover:underline"

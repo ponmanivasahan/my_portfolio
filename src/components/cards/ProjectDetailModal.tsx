@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, CheckCircle, AlertTriangle, Layers, UserCheck } from 'lucide-react';
 import { GithubIcon } from '../common/Icons';
 import type { Project } from '../../types';
+import { sanitizeUrl } from '../../utils/security';
 
 interface ProjectDetailModalProps {
   project: Project | null;
@@ -207,9 +208,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                 : 'Project documentation & code view'}
             </div>
             <div className="flex items-center gap-2">
-              {project.githubUrl && (
+              {sanitizeUrl(project.githubUrl) && (
                 <a
-                  href={project.githubUrl}
+                  href={sanitizeUrl(project.githubUrl)!}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-slate-300 dark:hover:border-slate-600 transition-colors"
@@ -218,9 +219,9 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                   <span>GitHub Repository</span>
                 </a>
               )}
-              {project.liveUrl && (
+              {sanitizeUrl(project.liveUrl) && (
                 <a
-                  href={project.liveUrl}
+                  href={sanitizeUrl(project.liveUrl)!}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold text-white bg-blue-600 hover:bg-blue-700 transition-colors"

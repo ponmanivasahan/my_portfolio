@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Clock } from 'lucide-react';
 import { GithubIcon } from '../common/Icons';
 import type { AcademicProject } from '../../types';
+import { sanitizeUrl } from '../../utils/security';
 
 interface AcademicCardProps {
   project: AcademicProject;
@@ -61,9 +62,9 @@ export const AcademicCard: React.FC<AcademicCardProps> = ({ project }) => {
       {/* Footer */}
       <div className="pt-3 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between gap-2">
         <span className="text-[11px] text-slate-500 font-bold italic">Academic & Practice Code</span>
-        {project.githubUrl && (
+        {sanitizeUrl(project.githubUrl) && (
           <a
-            href={project.githubUrl}
+            href={sanitizeUrl(project.githubUrl)!}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 text-xs font-bold text-slate-700 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
