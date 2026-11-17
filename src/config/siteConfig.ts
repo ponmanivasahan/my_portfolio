@@ -41,7 +41,7 @@ export const siteConfig = {
     publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '',
   },
   resume: {
-    fileName: 'Ponmanivasahan_T_Resume.pdf',
-    downloadPath: '/resume.pdf',
+    fileName: 'Ponmanivasahan_T_Full_Stack_Developer_Resume.pdf',
+    downloadPath: '/Ponmanivasahan_T_Full_Stack_Developer_Resume.pdf',
   },
 };

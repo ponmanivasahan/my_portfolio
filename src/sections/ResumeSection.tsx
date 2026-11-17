@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Download, FileText, CheckCircle, GraduationCap, Briefcase, Award } from 'lucide-react';
+import { Download, FileText, CheckCircle, GraduationCap, Briefcase, Award, Code2 } from 'lucide-react';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { siteConfig } from '../config/siteConfig';
 
@@ -148,6 +148,34 @@ export const ResumeSection: React.FC = () => {
                 </p>
               </div>
             </div>
+          </div>
+
+          {/* Academic Projects & Problem Solving */}
+          <div>
+            <h3 className="text-xs uppercase tracking-wider font-black text-blue-600 dark:text-blue-400 mb-2 flex items-center gap-2">
+              <Code2 className="w-4 h-4" />
+              <span>Academic Projects & Problem Solving</span>
+            </h3>
+            <ul className="space-y-1 text-xs font-bold text-slate-600 dark:text-slate-400">
+              <li className="flex items-start gap-2">
+                <span className="text-blue-600 dark:text-blue-400 font-bold">•</span>
+                <span>
+                  <strong>Data Structures & Algorithms Repository:</strong> Implemented Stack, Queue, Linked Lists, BST, and Graph BFS/DFS traversal engines in Python/C++.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-blue-600 dark:text-blue-400 font-bold">•</span>
+                <span>
+                  <strong>Directory Indexing & Student Grade System:</strong> Built search and indexing console application with hash tables and algorithmic record ranking.
+                </span>
+              </li>
+              <li className="flex items-start gap-2">
+                <span className="text-blue-600 dark:text-blue-400 font-bold">•</span>
+                <span>
+                  <strong>Algorithmic Complexity Optimization:</strong> Solved 50+ timed challenges focusing on O(1) lookups and O(n log n) sorting models.
+                </span>
+              </li>
+            </ul>
           </div>
 
           {/* Education */}
