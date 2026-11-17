@@ -5,9 +5,10 @@ import type { SkillItem } from '../../types';
 
 interface SkillCardProps {
   skill: SkillItem;
+  index?: number;
 }
 
-export const SkillCard: React.FC<SkillCardProps> = ({ skill }) => {
+export const SkillCard: React.FC<SkillCardProps> = ({ skill, index = 0 }) => {
   const getCategoryIcon = (category: SkillItem['category']) => {
     switch (category) {
       case 'programming':
@@ -42,15 +43,22 @@ export const SkillCard: React.FC<SkillCardProps> = ({ skill }) => {
 
   return (
     <motion.div
-      whileHover={{ y: -3 }}
-      transition={{ duration: 0.2 }}
-      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 transition-all group font-bold"
+      layout
+      initial={{ opacity: 0, y: 15 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-20px' }}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.3, delay: (index % 12) * 0.03 }}
+      className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 shadow-sm transition-all group font-bold"
     >
       <div className="flex items-center justify-between gap-2 mb-2">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 group-hover:scale-105 transition-transform">
+          <motion.div
+            whileHover={{ scale: 1.15 }}
+            className="p-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-100 dark:border-slate-700/80 transition-transform"
+          >
             {getCategoryIcon(skill.category)}
-          </div>
+          </motion.div>
           <span className="text-sm font-black text-slate-900 dark:text-white">
             {skill.name}
           </span>

@@ -2,32 +2,29 @@ import React, { useState, useEffect } from 'react';
 import { Menu, X, Download, Search } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { siteConfig } from '../../config/siteConfig';
-import { ThemeToggle } from './ThemeToggle';
-import { smoothScrollTo } from '../../utils/scroll';
+import { smoothScrollTo, smoothScrollToTop } from '../../utils/scroll';
 
 interface NavbarProps {
-  isDark: boolean;
-  toggleTheme: () => void;
+  isDark?: boolean;
+  toggleTheme?: () => void;
   openCommandPalette: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
-  isDark,
-  toggleTheme,
   openCommandPalette,
 }) => {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState('about');
+  const [activeSection, setActiveSection] = useState('projects');
 
   const navLinks = [
+    { name: 'Projects', href: '#projects', id: 'projects' },
     { name: 'About', href: '#about', id: 'about' },
     { name: 'Skills', href: '#skills', id: 'skills' },
-    { name: 'Projects', href: '#projects', id: 'projects' },
-    { name: 'Academic', href: '#academic', id: 'academic' },
     { name: 'Journey', href: '#journey', id: 'journey' },
+    { name: 'Achievements', href: '#achievements', id: 'achievements' },
     { name: 'Education', href: '#education', id: 'education' },
-    { name: 'GitHub', href: '#github', id: 'github' },
+    { name: 'Workspace', href: '#setup', id: 'setup' },
     { name: 'Contact', href: '#contact', id: 'contact' },
   ];
 
@@ -73,14 +70,17 @@ export const Navbar: React.FC<NavbarProps> = ({
     e.preventDefault();
     setActiveSection('');
     setMobileMenuOpen(false);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    smoothScrollToTop();
   };
 
   return (
-    <header
+    <motion.header
+      initial={{ y: -80, opacity: 0 }}
+      animate={{ y: 0, opacity: 1 }}
+      transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
         scrolled
-          ? 'bg-white/90 dark:bg-slate-900/90 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 py-3'
+          ? 'bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200/80 dark:border-slate-800/80 shadow-sm py-3'
           : 'bg-transparent py-5'
       }`}
     >
@@ -152,9 +152,6 @@ export const Navbar: React.FC<NavbarProps> = ({
                 ⌘K
               </span>
             </motion.button>
-
-            {/* Theme Toggle */}
-            <ThemeToggle isDark={isDark} toggleTheme={toggleTheme} />
 
             {/* Resume Download Action */}
             <motion.a
@@ -233,6 +230,6 @@ export const Navbar: React.FC<NavbarProps> = ({
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 };

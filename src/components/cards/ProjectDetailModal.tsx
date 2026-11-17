@@ -92,6 +92,22 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
 
           {/* Body */}
           <div className="p-6 sm:p-8 space-y-4">
+            {/* Project Image Banner */}
+            {project.image && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.98 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ duration: 0.35 }}
+                className="overflow-hidden rounded-2xl aspect-[16/9] bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-800"
+              >
+                <img
+                  src={project.image}
+                  alt={`${project.title} screenshot`}
+                  className="w-full h-full object-cover object-top"
+                />
+              </motion.div>
+            )}
+
             {/* Overview */}
             <div>
               <h4 className="text-xs uppercase tracking-wider font-black text-slate-500 dark:text-slate-400 mb-2">
@@ -171,13 +187,17 @@ export const ProjectDetailModal: React.FC<ProjectDetailModalProps> = ({ project,
                 <span>Technologies & Libraries</span>
               </h4>
               <div className="flex flex-wrap gap-2">
-                {project.technologies.map((tech) => (
-                  <span
+                {project.technologies.map((tech, idx) => (
+                  <motion.span
                     key={tech}
-                    className="px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700"
+                    initial={{ opacity: 0, scale: 0.85 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    transition={{ delay: idx * 0.03 + 0.1 }}
+                    whileHover={{ scale: 1.05 }}
+                    className="px-3 py-1 rounded-xl text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors"
                   >
                     {tech}
-                  </span>
+                  </motion.span>
                 ))}
               </div>
             </div>

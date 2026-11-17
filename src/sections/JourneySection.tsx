@@ -15,8 +15,15 @@ export const JourneySection: React.FC = () => {
         />
 
         <div className="relative max-w-4xl mx-auto mt-8">
-          {/* Vertical Timeline Center Line */}
-          <div className="absolute left-4 sm:left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-gradient-to-b from-blue-500 via-indigo-500 to-sky-400 opacity-30" />
+          {/* Progressive Animated Vertical Timeline Line */}
+          <motion.div
+            initial={{ scaleY: 0 }}
+            whileInView={{ scaleY: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.0, ease: 'easeOut' }}
+            style={{ originY: 0 }}
+            className="absolute left-4 sm:left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-gradient-to-b from-blue-500 via-indigo-500 to-sky-400 opacity-60 rounded-full"
+          />
 
           <div className="space-y-4">
             {journeyMilestones.map((milestone, idx) => {
@@ -25,27 +32,35 @@ export const JourneySection: React.FC = () => {
               return (
                 <motion.div
                   key={milestone.id}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.05 }}
+                  initial={{ opacity: 0, x: isEven ? 25 : -25, y: 15 }}
+                  whileInView={{ opacity: 1, x: 0, y: 0 }}
+                  viewport={{ once: true, margin: '-40px' }}
+                  transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
                   className={`relative flex flex-col sm:flex-row items-start ${
                     isEven ? 'sm:flex-row-reverse' : ''
                   } gap-2`}
                 >
                   {/* Timeline Node Dot */}
-                  <div className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center text-blue-600 dark:text-blue-400 z-10 font-bold">
+                  <motion.div
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.3, delay: idx * 0.08 + 0.1 }}
+                    className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center text-blue-600 dark:text-blue-400 z-10 font-bold shadow-sm"
+                  >
                     {milestone.highlight ? (
                       <Award className="w-4 h-4 text-amber-500" />
                     ) : (
                       <CheckCircle2 className="w-4 h-4" />
                     )}
-                  </div>
+                  </motion.div>
 
-                  {/* Content Card */}
+                  {/* Content Card with Subtle Hover Lift */}
                   <div className="ml-12 sm:ml-0 sm:w-1/2">
-                    <div
-                      className={`p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 transition-all font-bold ${
+                    <motion.div
+                      whileHover={{ y: -4 }}
+                      transition={{ duration: 0.2 }}
+                      className={`p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-300 dark:hover:border-blue-700 shadow-sm transition-all font-bold ${
                         milestone.highlight
                           ? 'border-blue-300 dark:border-blue-700 ring-1 ring-blue-500/10'
                           : ''
@@ -85,7 +100,7 @@ export const JourneySection: React.FC = () => {
                           </span>
                         ))}
                       </div>
-                    </div>
+                    </motion.div>
                   </div>
                 </motion.div>
               );

@@ -13,8 +13,9 @@ import {
   ShieldCheck,
   Info,
   X,
+  ExternalLink,
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../components/common/Icons';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '../components/common/Icons';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { siteConfig } from '../config/siteConfig';
 import { triggerConfetti } from '../utils/confetti';
@@ -270,6 +271,33 @@ export const ContactSection: React.FC = () => {
                   </button>
                 </div>
 
+                {/* WhatsApp Direct Messaging */}
+                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80 gap-2">
+                  <div className="flex items-center gap-2">
+                    <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">
+                      <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-black uppercase text-emerald-800 dark:text-emerald-300">
+                        Direct Messaging
+                      </div>
+                      <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
+                        WhatsApp Chat
+                      </div>
+                    </div>
+                  </div>
+                  <a
+                    href={siteConfig.whatsapp.getLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Direct message on WhatsApp"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold transition-all shadow-sm"
+                  >
+                    <span>Chat</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+
                 {/* Location Item */}
                 <div className="flex items-center gap-2 p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/50 border border-slate-100 dark:border-slate-800">
                   <div className="p-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
@@ -304,25 +332,41 @@ export const ContactSection: React.FC = () => {
                 <div className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">
                   Professional Profiles
                 </div>
-                <div className="flex items-center gap-2">
-                  <a
+                <div className="grid grid-cols-3 gap-2">
+                  <motion.a
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
                     href={siteConfig.social.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors shadow-sm"
                   >
-                    <GithubIcon className="w-4 h-4" />
+                    <GithubIcon className="w-4 h-4 shrink-0" />
                     <span>GitHub</span>
-                  </a>
-                  <a
+                  </motion.a>
+                  <motion.a
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
                     href={siteConfig.social.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-bold text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 transition-colors"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-bold text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 transition-colors shadow-sm"
                   >
-                    <LinkedinIcon className="w-4 h-4" />
+                    <LinkedinIcon className="w-4 h-4 shrink-0" />
                     <span>LinkedIn</span>
-                  </a>
+                  </motion.a>
+                  <motion.a
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
+                    href={siteConfig.whatsapp.getLink()}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Direct message on WhatsApp"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-emerald-50 dark:bg-emerald-950/50 hover:bg-emerald-100 dark:hover:bg-emerald-900/50 text-xs font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800 transition-colors shadow-sm"
+                  >
+                    <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#25D366]" />
+                    <span>WhatsApp</span>
+                  </motion.a>
                 </div>
               </div>
 
@@ -474,10 +518,12 @@ export const ContactSection: React.FC = () => {
                 )}
 
                 {/* Submit button */}
-                <button
+                <motion.button
+                  whileHover={{ scale: 1.01 }}
+                  whileTap={{ scale: 0.98 }}
                   type="submit"
                   disabled={loading || cooldownRemaining > 0}
-                  className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl text-sm font-black text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed transition-all cursor-pointer"
+                  className="w-full flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl text-sm font-black text-white bg-blue-600 hover:bg-blue-700 active:scale-[0.99] disabled:opacity-60 disabled:cursor-not-allowed shadow-sm hover:shadow transition-all cursor-pointer"
                 >
                   {loading ? (
                     <>
@@ -495,7 +541,7 @@ export const ContactSection: React.FC = () => {
                       <span>Send Message</span>
                     </>
                   )}
-                </button>
+                </motion.button>
 
                 <p className="text-[11px] text-center text-slate-400 dark:text-slate-500 font-bold pt-1">
                   Protected with client validation, honeypot traps, and rate limiting cooldown.

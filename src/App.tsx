@@ -1,32 +1,46 @@
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useTheme } from './hooks/useTheme';
+import { LoadingScreen } from './components/common/LoadingScreen';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { ScrollProgress } from './components/common/ScrollProgress';
 import { BackToTop } from './components/common/BackToTop';
+import { FloatingWhatsApp } from './components/common/FloatingWhatsApp';
 import { CommandPalette } from './components/common/CommandPalette';
 
 import { HeroSection } from './sections/HeroSection';
+import { ProjectsSection } from './sections/ProjectsSection';
 import { AboutSection } from './sections/AboutSection';
 import { SkillsSection } from './sections/SkillsSection';
-import { ProjectsSection } from './sections/ProjectsSection';
-import { AcademicSection } from './sections/AcademicSection';
 import { JourneySection } from './sections/JourneySection';
 import { AchievementsSection } from './sections/AchievementsSection';
 import { EducationSection } from './sections/EducationSection';
-import { WorkflowSection } from './sections/WorkflowSection';
 import { SetupSection } from './sections/SetupSection';
-import { LearningSection } from './sections/LearningSection';
-import { GitHubSection } from './sections/GitHubSection';
-import { ResumeSection } from './sections/ResumeSection';
 import { ContactSection } from './sections/ContactSection';
 
 export function App() {
   const { isDark, toggleTheme } = useTheme();
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
+  const [isLoaded, setIsLoaded] = useState(false);
+
+  // Global keyboard shortcut: Cmd+K (Mac) / Ctrl+K (Windows/Linux)
+  useEffect(() => {
+    const handleGlobalKeyDown = (e: KeyboardEvent) => {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
+        e.preventDefault();
+        setIsCommandPaletteOpen((prev) => !prev);
+      }
+    };
+
+    window.addEventListener('keydown', handleGlobalKeyDown);
+    return () => window.removeEventListener('keydown', handleGlobalKeyDown);
+  }, []);
 
   return (
-    <div className="min-h-screen bg-white dark:bg-slate-950 text-slate-900 dark:text-slate-100 selection:bg-blue-500/20 selection:text-blue-600 transition-colors duration-300">
+    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-teal-500/20 selection:text-teal-400 transition-colors duration-300">
+      {/* Initial Page Loading Experience */}
+      <LoadingScreen onComplete={() => setIsLoaded(true)} />
+
       {/* Top Scroll Reading Progress */}
       <ScrollProgress />
 
@@ -37,34 +51,48 @@ export function App() {
         openCommandPalette={() => setIsCommandPaletteOpen(true)}
       />
 
-      {/* Main Content Sections */}
+      {/* Main Content Sections (Strict Homepage Priority) */}
       <main>
-        <HeroSection />
-        <AboutSection />
-        <SkillsSection />
+        {/* 1. Hero Section */}
+        <HeroSection isLoaded={isLoaded} />
+
+        {/* 2. Featured Projects (Immediately after Hero) */}
         <ProjectsSection />
-        <AcademicSection />
+
+        {/* 3. About Me */}
+        <AboutSection />
+
+        {/* 4. Technical Skills */}
+        <SkillsSection />
+
+        {/* 5. Experience and Developer Journey */}
         <JourneySection />
+
+        {/* 6. Achievements */}
         <AchievementsSection />
+
+        {/* 7. Education */}
         <EducationSection />
-        <WorkflowSection />
+
+        {/* 8. Developer Workspace */}
         <SetupSection />
-        <LearningSection />
-        <GitHubSection />
-        <ResumeSection />
+
+        {/* 9. Contact Section */}
         <ContactSection />
       </main>
 
       {/* Footer */}
       <Footer />
 
-      {/* Floating Back to Top Button */}
+      {/* Floating Interactive Controls */}
       <BackToTop />
+      <FloatingWhatsApp />
 
       {/* Global Cmd+K / Ctrl+K Command Palette */}
       <CommandPalette
         isOpen={isCommandPaletteOpen}
         onClose={() => setIsCommandPaletteOpen(false)}
+        onToggle={() => setIsCommandPaletteOpen((prev) => !prev)}
       />
     </div>
   );

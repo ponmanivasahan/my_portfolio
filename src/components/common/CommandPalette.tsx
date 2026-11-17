@@ -19,6 +19,7 @@ import { siteConfig } from '../../config/siteConfig';
 interface CommandPaletteProps {
   isOpen: boolean;
   onClose: () => void;
+  onToggle?: () => void;
 }
 
 interface CommandItem {
@@ -30,17 +31,17 @@ interface CommandItem {
   category: 'Navigation' | 'Projects' | 'Links';
 }
 
-export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose }) => {
+export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose, onToggle }) => {
   const [query, setQuery] = useState('');
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
+      if ((e.metaKey || e.ctrlKey) && (e.key === 'k' || e.key === 'K')) {
         e.preventDefault();
-        if (isOpen) {
+        if (onToggle) {
+          onToggle();
+        } else if (isOpen) {
           onClose();
-        } else {
-          // Parent handles opening
         }
       }
       if (e.key === 'Escape' && isOpen) {
@@ -50,7 +51,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [isOpen, onClose]);
+  }, [isOpen, onClose, onToggle]);
 
   const scrollTo = (id: string) => {
     onClose();
@@ -102,11 +103,11 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
     },
     {
       id: 'nav-academic',
-      title: 'Academic & Practice Work',
+      title: 'Academic & Practical Projects',
       subtitle: 'Data structures, BFS/DFS algorithms, and Python systems',
       icon: <Terminal className="w-4 h-4 text-purple-500" />,
-      action: () => scrollTo('academic'),
-      category: 'Navigation',
+      action: () => scrollTo('projects'),
+      category: 'Projects',
     },
     {
       id: 'nav-journey',
@@ -114,6 +115,14 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       subtitle: 'C++, Python, CCBP 4.0, DSA Rank 70, to Production SaaS',
       icon: <Award className="w-4 h-4 text-rose-500" />,
       action: () => scrollTo('journey'),
+      category: 'Navigation',
+    },
+    {
+      id: 'nav-certifications',
+      title: 'Certifications & Accreditations',
+      subtitle: 'NXTWAVE CCBP 4.0 Academy verified certificates & credentials',
+      icon: <Award className="w-4 h-4 text-amber-500" />,
+      action: () => scrollTo('achievements'),
       category: 'Navigation',
     },
     {
@@ -172,6 +181,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose 
       icon: <ExternalLink className="w-4 h-4 text-blue-500" />,
       action: () => {
         window.open('https://moshautomation.com', '_blank', 'noopener,noreferrer');
+        onClose();
+      },
+      category: 'Links',
+    },
+    {
+      id: 'ext-whatsapp',
+      title: 'Chat on WhatsApp',
+      subtitle: 'Open direct conversation with Ponmanivasahan',
+      icon: <ExternalLink className="w-4 h-4 text-emerald-500" />,
+      action: () => {
+        window.open(siteConfig.whatsapp.getLink(), '_blank', 'noopener,noreferrer');
         onClose();
       },
       category: 'Links',

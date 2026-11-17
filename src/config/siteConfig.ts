@@ -11,12 +11,28 @@ export const siteConfig = {
     education: 'Bannari Amman Institute of Technology',
     status: 'Available for Opportunities',
     currentlyLearning: 'Advanced React, AI Integration & Architecture',
-    avatarUrl: 'https://avatars.githubusercontent.com/u/230948020?v=4',
+    avatarUrl: '/profile.png',
+  },
+  whatsapp: {
+    number: import.meta.env.VITE_WHATSAPP_NUMBER || '', // Centrally configurable; unconfirmed phone numbers are never hardcoded
+    greeting: 'Hello Ponmanivasahan, I saw your developer portfolio and would like to connect with you regarding an opportunity.',
+    getLink(): string {
+      const encoded = encodeURIComponent(this.greeting);
+      const clean = (this.number || '').replace(/[^0-9]/g, '');
+      return clean ? `https://wa.me/${clean}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
+    },
   },
   social: {
     github: 'https://github.com/ponmanivasahan',
     linkedin: 'https://www.linkedin.com/in/ponmanivasahan/',
     email: 'mailto:vasupks01@gmail.com',
+    get whatsapp(): string {
+      const greeting = encodeURIComponent(
+        'Hello Ponmanivasahan, I saw your developer portfolio and would like to connect with you regarding an opportunity.'
+      );
+      const num = (import.meta.env.VITE_WHATSAPP_NUMBER || '').replace(/[^0-9]/g, '');
+      return num ? `https://wa.me/${num}?text=${greeting}` : `https://wa.me/?text=${greeting}`;
+    },
   },
   seo: {
     title: 'Ponmanivasahan T | Full Stack Developer & Software Engineer',

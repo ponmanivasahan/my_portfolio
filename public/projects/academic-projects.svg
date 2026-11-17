@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="acadBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a192f" />
+      <stop offset="100%" stop-color="#020c1b" />
+    </linearGradient>
+    <linearGradient id="cardGrad4" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#112240" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0a192f" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="tealAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0d9488" />
+      <stop offset="100%" stop-color="#2dd4bf" />
+    </linearGradient>
+    <linearGradient id="amberAccent2" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#d97706" />
+      <stop offset="100%" stop-color="#fbbf24" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#acadBg)" rx="16" />
+
+  <!-- App Header -->
+  <rect width="800" height="50" fill="#020c1b" rx="16" />
+  <rect y="30" width="800" height="20" fill="#020c1b" />
+  <rect x="30" y="12" width="26" height="26" rx="6" fill="url(#tealAccent)" />
+  <text x="66" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#ffffff" font-weight="800">DATA STRUCTURES &amp; ALGORITHMS</text>
+  <text x="375" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#8892b0" font-weight="600">Academic &amp; Practical Systems Repository</text>
+  <rect x="660" y="15" width="110" height="22" rx="11" fill="#134e4a" />
+  <text x="672" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#5eead4" font-weight="800">PYTHON + C++</text>
+
+  <!-- Left: Interactive Data Structure Visualization (Linked List & Graph) -->
+  <rect x="30" y="70" width="460" height="350" rx="16" fill="url(#cardGrad4)" stroke="#1e3a5f" stroke-width="1" />
+  <text x="54" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#e6f1ff" font-weight="800">Node Pointers &amp; Memory Reference Visualization</text>
+  <line x1="54" y1="118" x2="466" y2="118" stroke="#1e3a5f" stroke-width="1" />
+
+  <!-- Singly & Doubly Linked List Diagram -->
+  <rect x="54" y="134" width="412" height="100" rx="10" fill="#020c1b" stroke="#0d9488" stroke-width="1" />
+  <text x="70" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#2dd4bf" font-weight="700">DOUBLY LINKED LIST ENGINE (Prev &lt;- Node -&gt; Next)</text>
+
+  <!-- Node 1 -->
+  <rect x="70" y="170" width="80" height="42" rx="6" fill="#112240" stroke="#64ffda" stroke-width="1.5" />
+  <text x="82" y="196" font-family="monospace" font-size="14" fill="#64ffda" font-weight="800">0x0A [42]</text>
+  <!-- Arrow 1 to 2 -->
+  <path d="M 152 186 L 180 186" stroke="#64ffda" stroke-width="2" marker-end="url(#arrow)" />
+  <path d="M 180 196 L 152 196" stroke="#2dd4bf" stroke-width="1.5" />
+  <text x="156" y="180" font-family="monospace" font-size="9" fill="#8892b0">next</text>
+
+  <!-- Node 2 -->
+  <rect x="182" y="170" width="80" height="42" rx="6" fill="#112240" stroke="#64ffda" stroke-width="1.5" />
+  <text x="194" y="196" font-family="monospace" font-size="14" fill="#64ffda" font-weight="800">0x0B [87]</text>
+  <!-- Arrow 2 to 3 -->
+  <path d="M 264 186 L 292 186" stroke="#64ffda" stroke-width="2" />
+  <path d="M 292 196 L 264 196" stroke="#2dd4bf" stroke-width="1.5" />
+  <text x="268" y="180" font-family="monospace" font-size="9" fill="#8892b0">next</text>
+
+  <!-- Node 3 -->
+  <rect x="294" y="170" width="80" height="42" rx="6" fill="#112240" stroke="#64ffda" stroke-width="1.5" />
+  <text x="306" y="196" font-family="monospace" font-size="14" fill="#64ffda" font-weight="800">0x0C [19]</text>
+  <!-- Null pointer -->
+  <path d="M 376 191 L 400 191" stroke="#8892b0" stroke-width="1.5" stroke-dasharray="2 2" />
+  <text x="406" y="195" font-family="monospace" font-size="12" fill="#ef4444" font-weight="800">NULL</text>
+
+  <!-- Code Benchmark Output Terminal Box -->
+  <rect x="54" y="248" width="412" height="120" rx="10" fill="#020c1b" stroke="#1e3a5f" stroke-width="1" />
+  <text x="70" y="270" font-family="monospace" font-size="11" fill="#8892b0">$ python3 test_dsa_benchmarks.py</text>
+  <text x="70" y="292" font-family="monospace" font-size="11" fill="#64ffda">[PASS] Stack (LIFO) &amp; Queue (FIFO) Push/Pop: O(1) time complexity</text>
+  <text x="70" y="312" font-family="monospace" font-size="11" fill="#64ffda">[PASS] Graph BFS / DFS Traversal: Visited all 128 vertices in 1.4ms</text>
+  <text x="70" y="332" font-family="monospace" font-size="11" fill="#64ffda">[PASS] Binary Search &amp; Directory Hash Indexer: O(log n) lookups verified</text>
+  <text x="70" y="352" font-family="monospace" font-size="10" fill="#fbbf24">✓ 50+ Algorithmic Challenges Solved • Ranked 70th in CCBP 4.0</text>
+
+  <text x="54" y="392" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#8892b0" font-weight="600">Pointer Manipulation  •  Time Complexity Optimization  •  File I/O Persistence</text>
+
+  <!-- Right: Complexity Analysis & Topics Cards -->
+  <rect x="510" y="70" width="260" height="350" rx="16" fill="url(#cardGrad4)" stroke="#1e3a5f" stroke-width="1" />
+  <text x="530" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#ffffff" font-weight="800">Asymptotic Complexity</text>
+  <line x1="530" y1="118" x2="750" y2="118" stroke="#1e3a5f" stroke-width="1" />
+
+  <rect x="530" y="132" width="220" height="60" rx="8" fill="#020c1b" stroke="#1e3a5f" stroke-width="1" />
+  <text x="544" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#8892b0" font-weight="600">STACK &amp; QUEUE ACCESS</text>
+  <text x="544" y="178" font-family="monospace" font-size="20" fill="#64ffda" font-weight="900">O(1) Constant</text>
+
+  <rect x="530" y="202" width="220" height="60" rx="8" fill="#020c1b" stroke="#1e3a5f" stroke-width="1" />
+  <text x="544" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#8892b0" font-weight="600">BINARY SEARCH LOOKUP</text>
+  <text x="544" y="248" font-family="monospace" font-size="20" fill="#38bdf8" font-weight="900">O(log n) Time</text>
+
+  <rect x="530" y="272" width="220" height="60" rx="8" fill="#020c1b" stroke="#1e3a5f" stroke-width="1" />
+  <text x="544" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#8892b0" font-weight="600">GRAPH TRAVERSAL</text>
+  <text x="544" y="318" font-family="monospace" font-size="20" fill="#fbbf24" font-weight="900">O(V + E) Space</text>
+
+  <rect x="530" y="360" width="220" height="38" rx="8" fill="url(#tealAccent)" />
+  <text x="575" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#020c1b" font-weight="800">View GitHub Code</text>
+</svg>

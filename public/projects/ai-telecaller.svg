@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="aiBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#110d24" />
+      <stop offset="100%" stop-color="#1e1145" />
+    </linearGradient>
+    <linearGradient id="cardGrad3" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1e1838" stop-opacity="0.95" />
+      <stop offset="100%" stop-color="#0f0b20" stop-opacity="0.95" />
+    </linearGradient>
+    <linearGradient id="purpleAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#8b5cf6" />
+      <stop offset="100%" stop-color="#ec4899" />
+    </linearGradient>
+    <linearGradient id="cyanAccent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="800" height="450" fill="url(#aiBg)" rx="16" />
+
+  <!-- App Header -->
+  <rect width="800" height="50" fill="#090615" rx="16" />
+  <rect y="30" width="800" height="20" fill="#090615" />
+  <rect x="30" y="12" width="26" height="26" rx="6" fill="url(#purpleAccent)" />
+  <text x="66" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#ffffff" font-weight="800">AI TELECALLER &amp; VOICE AGENT</text>
+  <text x="350" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94a3b8" font-weight="600">Speech Synthesis &amp; Telephony Telemetry</text>
+  <rect x="650" y="15" width="120" height="22" rx="11" fill="#4c1d95" />
+  <text x="662" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#d8b4fe" font-weight="800">TTS PROTOTYPE</text>
+
+  <!-- Left: Audio Waveform & Speech Synthesis Queue -->
+  <rect x="30" y="70" width="460" height="350" rx="16" fill="url(#cardGrad3)" stroke="#3730a3" stroke-width="1" />
+  <text x="54" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="15" fill="#ffffff" font-weight="800">Live Voice Inference &amp; Telephony Pipeline</text>
+  <line x1="54" y1="118" x2="466" y2="118" stroke="#312e81" stroke-width="1" />
+
+  <!-- Waveform Visualizer Simulation -->
+  <rect x="54" y="134" width="412" height="90" rx="12" fill="#0b0819" stroke="#4338ca" stroke-width="1" />
+  <text x="70" y="156" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#a78bfa" font-weight="700">NEURAL TTS WAVEFORM (16kHz PCM Audio Stream)</text>
+
+  <!-- Waveform bars -->
+  <g transform="translate(70, 195)">
+    <rect x="0" y="-10" width="4" height="20" rx="2" fill="#a855f7" />
+    <rect x="8" y="-18" width="4" height="36" rx="2" fill="#ec4899" />
+    <rect x="16" y="-28" width="4" height="56" rx="2" fill="#a855f7" />
+    <rect x="24" y="-14" width="4" height="28" rx="2" fill="#ec4899" />
+    <rect x="32" y="-35" width="4" height="70" rx="2" fill="#06b6d4" />
+    <rect x="40" y="-22" width="4" height="44" rx="2" fill="#3b82f6" />
+    <rect x="48" y="-12" width="4" height="24" rx="2" fill="#a855f7" />
+    <rect x="56" y="-30" width="4" height="60" rx="2" fill="#ec4899" />
+    <rect x="64" y="-40" width="4" height="80" rx="2" fill="#06b6d4" />
+    <rect x="72" y="-25" width="4" height="50" rx="2" fill="#3b82f6" />
+    <rect x="80" y="-15" width="4" height="30" rx="2" fill="#a855f7" />
+    <rect x="88" y="-32" width="4" height="64" rx="2" fill="#ec4899" />
+    <rect x="96" y="-20" width="4" height="40" rx="2" fill="#06b6d4" />
+    <rect x="104" y="-8" width="4" height="16" rx="2" fill="#a855f7" />
+    <rect x="112" y="-24" width="4" height="48" rx="2" fill="#3b82f6" />
+    <rect x="120" y="-36" width="4" height="72" rx="2" fill="#ec4899" />
+    <rect x="128" y="-16" width="4" height="32" rx="2" fill="#a855f7" />
+    <rect x="136" y="-28" width="4" height="56" rx="2" fill="#06b6d4" />
+    <rect x="144" y="-10" width="4" height="20" rx="2" fill="#3b82f6" />
+    <rect x="152" y="-34" width="4" height="68" rx="2" fill="#ec4899" />
+    <rect x="160" y="-22" width="4" height="44" rx="2" fill="#a855f7" />
+    <rect x="168" y="-14" width="4" height="28" rx="2" fill="#06b6d4" />
+    <rect x="176" y="-26" width="4" height="52" rx="2" fill="#3b82f6" />
+    <rect x="184" y="-38" width="4" height="76" rx="2" fill="#ec4899" />
+    <rect x="192" y="-18" width="4" height="36" rx="2" fill="#a855f7" />
+    <rect x="200" y="-10" width="4" height="20" rx="2" fill="#06b6d4" />
+    <rect x="208" y="-28" width="4" height="56" rx="2" fill="#3b82f6" />
+    <rect x="216" y="-14" width="4" height="28" rx="2" fill="#ec4899" />
+    <rect x="224" y="-30" width="4" height="60" rx="2" fill="#a855f7" />
+    <rect x="232" y="-20" width="4" height="40" rx="2" fill="#06b6d4" />
+    <rect x="240" y="-8" width="4" height="16" rx="2" fill="#3b82f6" />
+    <rect x="248" y="-22" width="4" height="44" rx="2" fill="#ec4899" />
+    <rect x="256" y="-32" width="4" height="64" rx="2" fill="#a855f7" />
+    <rect x="264" y="-16" width="4" height="32" rx="2" fill="#06b6d4" />
+    <rect x="272" y="-26" width="4" height="52" rx="2" fill="#3b82f6" />
+    <rect x="280" y="-12" width="4" height="24" rx="2" fill="#ec4899" />
+    <rect x="288" y="-36" width="4" height="72" rx="2" fill="#a855f7" />
+    <rect x="296" y="-20" width="4" height="40" rx="2" fill="#06b6d4" />
+    <rect x="304" y="-10" width="4" height="20" rx="2" fill="#3b82f6" />
+    <rect x="312" y="-24" width="4" height="48" rx="2" fill="#ec4899" />
+    <rect x="320" y="-30" width="4" height="60" rx="2" fill="#a855f7" />
+    <rect x="328" y="-14" width="4" height="28" rx="2" fill="#06b6d4" />
+    <rect x="336" y="-8" width="4" height="16" rx="2" fill="#3b82f6" />
+    <rect x="344" y="-18" width="4" height="36" rx="2" fill="#ec4899" />
+    <rect x="352" y="-6" width="4" height="12" rx="2" fill="#a855f7" />
+  </g>
+
+  <!-- Live Transcript Box -->
+  <rect x="54" y="240" width="412" height="120" rx="10" fill="#0b0819" stroke="#312e81" stroke-width="1" />
+  <text x="70" y="264" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#94a3b8" font-weight="700">REAL-TIME CONVERSATIONAL TELEMETRY</text>
+  <text x="70" y="286" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#c084fc" font-weight="700">AI Agent: "Hello Alex, confirming your automated delivery slot for today."</text>
+  <text x="70" y="306" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#38bdf8" font-weight="600">Client: "Yes, I am available between 3:00 PM and 5:00 PM."</text>
+  <text x="70" y="326" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#c084fc" font-weight="700">AI Agent: "Noted! Slot confirmed. Dispatching SMS notification."</text>
+  <text x="70" y="348" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#10b981" font-weight="700">✓ NLP State Machine: INTENT_CONFIRMED (Confidence: 98.4%)</text>
+
+  <!-- Metrics text -->
+  <text x="54" y="388" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" font-weight="600">PyTorch Speech Synthesis  •  WebSockets Audio Queue  •  React Telemetry  •  Node API</text>
+
+  <!-- Right: Telephony Campaign Analytics Cards -->
+  <rect x="510" y="70" width="260" height="350" rx="16" fill="url(#cardGrad3)" stroke="#3730a3" stroke-width="1" />
+  <text x="530" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="14" fill="#ffffff" font-weight="800">Campaign Analytics</text>
+  <line x1="530" y1="118" x2="750" y2="118" stroke="#312e81" stroke-width="1" />
+
+  <rect x="530" y="132" width="220" height="60" rx="8" fill="#0b0819" stroke="#312e81" stroke-width="1" />
+  <text x="544" y="152" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#94a3b8" font-weight="600">CALLS PROCESSED</text>
+  <text x="544" y="178" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#ec4899" font-weight="900">1,248 Calls</text>
+
+  <rect x="530" y="202" width="220" height="60" rx="8" fill="#0b0819" stroke="#312e81" stroke-width="1" />
+  <text x="544" y="222" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#94a3b8" font-weight="600">TTS INFERENCE LATENCY</text>
+  <text x="544" y="248" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#06b6d4" font-weight="900">128 ms</text>
+
+  <rect x="530" y="272" width="220" height="60" rx="8" fill="#0b0819" stroke="#312e81" stroke-width="1" />
+  <text x="544" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#94a3b8" font-weight="600">ENGAGEMENT ACCURACY</text>
+  <text x="544" y="318" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="22" fill="#10b981" font-weight="900">94.8 %</text>
+
+  <rect x="530" y="360" width="220" height="38" rx="8" fill="url(#purpleAccent)" />
+  <text x="575" y="384" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#ffffff" font-weight="800">Explore Prototype</text>
+</svg>

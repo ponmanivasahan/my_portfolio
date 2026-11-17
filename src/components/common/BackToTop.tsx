@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUp } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { smoothScrollToTop } from '../../utils/scroll';
 
 export const BackToTop: React.FC = () => {
   const [visible, setVisible] = useState(false);
@@ -15,10 +16,7 @@ export const BackToTop: React.FC = () => {
   }, []);
 
   const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth',
-    });
+    smoothScrollToTop();
   };
 
   return (
@@ -32,7 +30,7 @@ export const BackToTop: React.FC = () => {
           whileTap={{ scale: 0.9 }}
           onClick={scrollToTop}
           aria-label="Scroll back to top"
-          className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white border border-blue-400/30 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 font-bold"
+          className="fixed bottom-22 sm:bottom-23 right-6 z-40 p-3 rounded-full bg-blue-600 hover:bg-blue-700 text-white border border-blue-400/30 transition-colors focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 dark:focus:ring-offset-slate-900 font-bold"
         >
           <ArrowUp className="w-5 h-5" />
         </motion.button>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="codefolioBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#030712" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#06b6d4" />
+      <stop offset="100%" stop-color="#3b82f6" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#codefolioBg)" rx="16" />
+  <rect width="800" height="50" fill="#030712" rx="16" />
+  <rect y="30" width="800" height="20" fill="#030712" />
+  <rect x="30" y="12" width="26" height="26" rx="6" fill="url(#cyanGrad)" />
+  <text x="66" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#ffffff" font-weight="800">CODEFOLIO 2.0</text>
+  <text x="210" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94a3b8" font-weight="600">Verified Developer Proof-of-Work Platform</text>
+  <rect x="670" y="15" width="100" height="22" rx="11" fill="#083344" />
+  <text x="682" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#67e8f9" font-weight="800">DEV IDENTITY</text>
+
+  <rect x="30" y="70" width="740" height="350" rx="16" fill="#111827" stroke="#1f2937" stroke-width="1" />
+  <text x="54" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#ffffff" font-weight="800">Automated GitHub Telemetry &amp; Proof-of-Work Showcase</text>
+  <line x1="54" y1="118" x2="746" y2="118" stroke="#1f2937" stroke-width="1" />
+
+  <rect x="54" y="136" width="210" height="90" rx="10" fill="#030712" stroke="#1f2937" stroke-width="1" />
+  <text x="70" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#94a3b8" font-weight="600">PUBLIC REPOSITORIES</text>
+  <text x="70" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="32" fill="#38bdf8" font-weight="900">31 Repos</text>
+
+  <rect x="284" y="136" width="210" height="90" rx="10" fill="#030712" stroke="#1f2937" stroke-width="1" />
+  <text x="300" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#94a3b8" font-weight="600">COMMITS &amp; CONTRIBUTIONS</text>
+  <text x="300" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="32" fill="#10b981" font-weight="900">Verified</text>
+
+  <rect x="514" y="136" width="210" height="90" rx="10" fill="#030712" stroke="#1f2937" stroke-width="1" />
+  <text x="530" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#94a3b8" font-weight="600">PRIMARY TECH SHARE</text>
+  <text x="530" y="196" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="32" fill="#a855f7" font-weight="900">TypeScript</text>
+
+  <!-- Repo list row -->
+  <rect x="54" y="244" width="670" height="100" rx="10" fill="#030712" stroke="#1f2937" stroke-width="1" />
+  <text x="70" y="270" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#ffffff" font-weight="700">Mosh_Automation • Production Water Platform • Live at moshautomation.com</text>
+  <text x="70" y="292" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#94a3b8">React.js • Node.js • MySQL • Razorpay • Automated PDF Invoicing</text>
+  <text x="70" y="322" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="13" fill="#ffffff" font-weight="700">Tripzo • Transport Management System • Cross-Platform Mobile &amp; Fleet Workflows</text>
+
+  <text x="54" y="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" font-weight="600">React.js  •  TypeScript  •  Tailwind CSS  •  GitHub REST API  •  One-Click ATS PDF Export</text>
+</svg>

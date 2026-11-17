@@ -5,6 +5,7 @@ import type {
   JourneyMilestone,
   Achievement,
   EducationInfo,
+  AcademicRecord,
   WorkflowStep,
   DeveloperSetupItem,
   Principle,
@@ -19,6 +20,7 @@ export const projectsData: Project[] = [
     status: 'Completed',
     category: 'fullstack',
     isFeatured: true,
+    image: '/projects/mosh-automation.svg',
     description:
       'A comprehensive full-stack automation platform built for smart water-level monitoring and industrial pump/motor automation with customer and administrative portals.',
     longDescription:
@@ -61,6 +63,7 @@ export const projectsData: Project[] = [
     status: 'In Progress',
     category: 'mobile',
     isFeatured: true,
+    image: '/projects/tripzo-tms.svg',
     description:
       'A multi-role mobile transportation management platform designed to automate vehicle bookings, driver duty allocation, OTP verification, and daily transit logistics.',
     longDescription:
@@ -99,6 +102,7 @@ export const projectsData: Project[] = [
     status: 'Concept',
     category: 'concept',
     isFeatured: false,
+    image: '/projects/timezo.svg',
     description:
       'A sleek, minimalist time and schedule management application concept designed to eliminate scheduling friction and streamline team operational workflows.',
     longDescription:
@@ -132,6 +136,7 @@ export const projectsData: Project[] = [
     status: 'Concept',
     category: 'ai',
     isFeatured: true,
+    image: '/projects/ai-telecaller.svg',
     description:
       'An AI-powered voice agent system concept designed to automate high-volume inbound inquiries and outbound customer engagement using text-to-speech and NLP.',
     longDescription:
@@ -160,12 +165,51 @@ export const projectsData: Project[] = [
     ],
   },
   {
+    id: 'academic-projects',
+    title: 'Academic Projects & Algorithms',
+    subtitle: 'Data Structures, Graph Traversals & Systems Programming in Python/C++',
+    status: 'Completed',
+    category: 'academic',
+    isFeatured: true,
+    image: '/projects/academic-projects.svg',
+    description:
+      'Verified academic implementations of foundational computer science principles: custom Stack, Queue, Linked Lists, Graph BFS/DFS traversal engines, and directory indexing systems.',
+    longDescription:
+      'A curated repository of practical systems programming and algorithmic problem-solving projects completed as part of the B.Tech curriculum at Bannari Amman Institute of Technology and competitive programming challenges. Includes custom memory-managed linked lists, graph traversal engines with connected component discovery, student record persistence systems, and 50+ optimized algorithmic implementations.',
+    problem:
+      'Understanding theoretical computer science requires hands-on implementation from scratch without relying on high-level standard library shortcuts to master pointer manipulation, time complexity trade-offs, and memory layouts.',
+    solution:
+      'Engineered custom object-oriented data structures and algorithmic suites in Python and C++ with automated unit test suites, complexity benchmarks, and persistent file-based indexing.',
+    features: [
+      'Custom Stack (LIFO) and Queue (FIFO) with dynamic resizing and boundary checks',
+      'Singly and Doubly Linked List engines with cycle detection and list reversal',
+      'Graph BFS and DFS traversal algorithms with adjacency list representations',
+      'Student Grade Management System with file I/O persistence',
+      'Phone Directory Indexer with binary search and prefix matching',
+      'Benchmarked 50+ algorithmic problem sets optimizing for O(1) and O(n log n)',
+    ],
+    technologies: ['Python', 'C++', 'Data Structures', 'Graph Algorithms', 'OOP', 'File I/O'],
+    githubUrl: 'https://github.com/ponmanivasahan',
+    myContribution:
+      'Designed and implemented all algorithms and data structures from scratch, benchmarked execution times, and authored documentation on time/space asymptotic complexity.',
+    challenges: [
+      'Handling edge cases in node pointer reversal and cycle prevention in doubly linked lists.',
+      'Preventing recursion stack overflow in deep graph DFS traversals by implementing iterative equivalents.',
+    ],
+    metrics: [
+      { label: 'DSA Ranking', value: '70th in CCBP 4.0' },
+      { label: 'Languages', value: 'Python 3.x & C++17' },
+      { label: 'Problems Solved', value: '50+ Algorithmic Sets' },
+    ],
+  },
+  {
     id: 'smart-job-portal',
     title: 'Smart Job Portal',
     subtitle: 'Campus Recruitment & Candidate Skill Match Platform',
     status: 'Idea',
     category: 'concept',
     isFeatured: false,
+    image: '/projects/smart-job-portal.svg',
     description:
       'A targeted student placement portal concept linking university talent with prospective recruiters through verified skill assessments and algorithmic profile matching.',
     longDescription:
@@ -195,6 +239,7 @@ export const projectsData: Project[] = [
     status: 'Concept',
     category: 'concept',
     isFeatured: false,
+    image: '/projects/codefolio.svg',
     description:
       'A product concept and pitch architecture for an interactive developer portfolio platform that automatically synchronizes GitHub code commits, badges, and project metrics.',
     longDescription:
@@ -253,7 +298,7 @@ export const skillsData: SkillItem[] = [
   { name: 'VS Code', category: 'tools', level: 'Advanced', tags: ['Debugging', 'Extensions', 'Productivity'] },
   { name: 'Postman', category: 'tools', level: 'Core', tags: ['API Testing', 'Collections', 'Environments'] },
   { name: 'MySQL Workbench', category: 'tools', level: 'Core', tags: ['EER Diagrams', 'Database Administration'] },
-  { name: 'Android Studio', category: 'tools', level: 'Currently Learning', tags: ['Flutter Dev', 'Emulators', 'SDKs'] },
+  { name: 'AndroidStudio', category: 'tools', level: 'Currently Learning', tags: ['Flutter Dev', 'Emulators', 'SDKs'] },
   { name: 'Vercel', category: 'tools', level: 'Advanced', tags: ['CI/CD', 'Production Deployments', 'Edge Hosting'] },
 
   // Core Concepts & Practical Engineering
@@ -506,7 +551,7 @@ export const educationData: EducationInfo = {
   institution: 'Bannari Amman Institute of Technology',
   location: 'Sathyamangalam, Tamil Nadu, India',
   period: 'Undergraduate Program',
-  cgpa: '8.0 / 10.0',
+  cgpa: '8.06 / 10.0',
   description:
     'Pursuing a comprehensive curriculum in Computer Science & Engineering fundamentals, focusing on hands-on software development, algorithmic problem solving, database management, and emerging digital technologies.',
   coursework: [
@@ -519,12 +564,79 @@ export const educationData: EducationInfo = {
     'Software Engineering Methodologies',
   ],
   achievements: [
-    'Maintained a consistent academic record with 8.0 CGPA',
+    'Maintained a consistent academic record with 8.06 CGPA',
     'Active participant in coding challenges and technical symposiums',
     'Applied theoretical algorithms into real production web projects like Mosh Automation',
     'Spearheaded development of campus logistics and transport management concepts',
   ],
 };
+
+export const academicRecords: AcademicRecord[] = [
+  {
+    id: 'btech',
+    level: 'Undergraduate Degree',
+    levelBadge: 'B.Tech',
+    institution: 'Bannari Amman Institute of Technology',
+    degree: 'Bachelor of Technology (B.Tech)',
+    field: 'Engineering & Technology',
+    scoreLabel: 'Cumulative CGPA',
+    scoreValue: '8.06 / 10.0',
+    cgpa: '8.06 / 10.0',
+    location: 'Sathyamangalam, Tamil Nadu, India',
+    period: 'Undergraduate Program',
+    description:
+      'Pursuing a comprehensive curriculum in Computer Science & Engineering fundamentals, focusing on hands-on software development, algorithmic problem solving, database management, and emerging digital technologies.',
+    coursework: [
+      'Data Structures & Algorithms',
+      'Object-Oriented Programming (C++ & Python)',
+      'Database Management Systems (MySQL / Relational Design)',
+      'Computer Networks & Protocols',
+      'Operating Systems & System Architecture',
+      'Web Technologies & RESTful Systems',
+      'Software Engineering Methodologies',
+    ],
+    achievements: [
+      'Maintained a consistent academic record with 8.06 CGPA',
+      'Active participant in coding challenges and technical symposiums',
+      'Applied theoretical algorithms into real production web projects like Mosh Automation',
+      'Spearheaded development of campus logistics and transport management concepts',
+    ],
+  },
+  {
+    id: '12th-standard',
+    level: 'Higher Secondary School',
+    levelBadge: '12th Standard',
+    institution: 'Veveham Matric Higher Secondary School',
+    degree: 'Higher Secondary (12th Standard)',
+    scoreLabel: 'Total Marks & Percentage',
+    scoreValue: '573 / 600',
+    totalMarks: '573 / 600',
+    percentage: '95.5%',
+    description:
+      'Completed Higher Secondary education with distinction, demonstrating academic excellence in mathematics, physical sciences, and analytical studies.',
+    achievements: [
+      'Secured 573 / 600 total marks (95.5%)',
+      'Demonstrated high proficiency in mathematical problem solving and science foundations',
+    ],
+  },
+  {
+    id: '10th-standard',
+    level: 'Secondary School',
+    levelBadge: '10th Standard',
+    institution: 'Government Higher Secondary School',
+    degree: 'Secondary School (10th Standard)',
+    scoreLabel: 'Total Marks & Percentage',
+    scoreValue: '404 / 500',
+    totalMarks: '404 / 500',
+    percentage: '80.8%',
+    description:
+      'Completed foundational secondary education with strong analytical discipline and competitive academic performance.',
+    achievements: [
+      'Secured 404 / 500 total marks (80.8%)',
+      'Established core foundation in science, mathematics, and analytical reasoning',
+    ],
+  },
+];
 
 export const workflowSteps: WorkflowStep[] = [
   {

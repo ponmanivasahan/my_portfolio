@@ -1,6 +1,6 @@
 export type ProjectStatus = 'Completed' | 'In Progress' | 'Concept' | 'Idea';
 
-export type ProjectCategory = 'all' | 'fullstack' | 'mobile' | 'ai' | 'concept';
+export type ProjectCategory = 'all' | 'fullstack' | 'mobile' | 'ai' | 'concept' | 'academic';
 
 export interface Project {
   id: string;
@@ -64,6 +64,25 @@ export interface Achievement {
   credentialId?: string;
   badgeText?: string;
   image?: string;
+}
+
+export interface AcademicRecord {
+  id: string;
+  level: string;
+  levelBadge: string;
+  institution: string;
+  degree: string;
+  field?: string;
+  scoreLabel: string;
+  scoreValue: string;
+  percentage?: string;
+  cgpa?: string;
+  totalMarks?: string;
+  location?: string;
+  period?: string;
+  description?: string;
+  coursework?: string[];
+  achievements?: string[];
 }
 
 export interface EducationInfo {

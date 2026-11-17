@@ -173,7 +173,7 @@ export async function generateResume(outputPath) {
     drawSectionHeading('Professional Summary');
 
     const summaryText =
-      'Results-driven Full Stack Developer and B.Tech student at Bannari Amman Institute of Technology (CGPA: 8.0/10.0) with demonstrated production experience designing, building, and deploying scalable full-stack web applications and REST APIs. Creator of Mosh Automation (moshautomation.com), an IoT automation platform featuring a dynamic quotation calculator, customer self-service portal, Razorpay payment gateway integration, and automated PDF invoice generation. Skilled in React.js, TypeScript, Node.js, Express.js, MySQL relational database design, Flutter mobile development, and core Data Structures and Algorithms.';
+      'Results-driven Full Stack Developer and B.Tech student at Bannari Amman Institute of Technology (CGPA: 8.06/10.0) with demonstrated production experience designing, building, and deploying scalable full-stack web applications and REST APIs. Creator of Mosh Automation (moshautomation.com), an IoT automation platform featuring a dynamic quotation calculator, customer self-service portal, Razorpay payment gateway integration, and automated PDF invoice generation. Skilled in React.js, TypeScript, Node.js, Express.js, MySQL relational database design, Flutter mobile development, and core Data Structures and Algorithms.';
 
     doc
       .font('Helvetica')
@@ -427,7 +427,7 @@ export async function generateResume(outputPath) {
       .font('Helvetica')
       .fontSize(9.5)
       .fillColor(COLOR_TEXT)
-      .text('Bachelor of Technology (B.Tech)    |    CGPA: 8.0 / 10.0    |    Expected Graduation: 2026', MARGIN_LEFT, doc.y);
+      .text('Bachelor of Technology (B.Tech)    |    CGPA: 8.06 / 10.0    |    Expected Graduation: 2026', MARGIN_LEFT, doc.y);
 
     doc.moveDown(0.12);
 

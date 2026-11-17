@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" width="100%" height="100%">
+  <defs>
+    <linearGradient id="jobBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <linearGradient id="amberAccent3" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#jobBg)" rx="16" />
+  <rect width="800" height="50" fill="#0b1120" rx="16" />
+  <rect y="30" width="800" height="20" fill="#0b1120" />
+  <rect x="30" y="12" width="26" height="26" rx="6" fill="url(#amberAccent3)" />
+  <text x="66" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#ffffff" font-weight="800">SMART JOB PORTAL</text>
+  <text x="260" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#94a3b8" font-weight="600">Campus Recruitment &amp; Candidate Skill Match</text>
+  <rect x="670" y="15" width="100" height="22" rx="11" fill="#451a03" />
+  <text x="686" y="30" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="10" fill="#fbbf24" font-weight="800">CAMPUS TECH</text>
+
+  <rect x="30" y="70" width="740" height="350" rx="16" fill="#1e293b" stroke="#334155" stroke-width="1" />
+  <text x="54" y="104" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="16" fill="#ffffff" font-weight="800">Placement Cell Management &amp; Shortlisting Filter Pipeline</text>
+  <line x1="54" y1="118" x2="746" y2="118" stroke="#334155" stroke-width="1" />
+
+  <rect x="54" y="136" width="320" height="190" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="70" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#fbbf24" font-weight="700">Verified Candidate Eligibility Filter</text>
+  <text x="70" y="186" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#cbd5e1">GPA Threshold: &gt;= 8.0 / 10.0</text>
+  <text x="70" y="210" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#cbd5e1">Verified Skills: React, Node.js, DSA, MySQL</text>
+  <text x="70" y="234" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#cbd5e1">Backlog Clearance: 0 Active Backlogs</text>
+  <rect x="70" y="258" width="160" height="32" rx="6" fill="url(#amberAccent3)" />
+  <text x="88" y="278" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#000000" font-weight="800">Apply Criteria Filter</text>
+
+  <rect x="400" y="136" width="320" height="190" rx="10" fill="#0f172a" stroke="#334155" stroke-width="1" />
+  <text x="416" y="160" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="12" fill="#10b981" font-weight="700">Drive Results &amp; Shortlisted Candidates</text>
+  <rect x="416" y="176" width="288" height="34" rx="6" fill="#1e293b" />
+  <text x="428" y="198" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#ffffff" font-weight="700">Candidate #1024 • CGPA 8.5 • Shortlisted</text>
+
+  <rect x="416" y="218" width="288" height="34" rx="6" fill="#1e293b" />
+  <text x="428" y="240" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#ffffff" font-weight="700">Candidate #1038 • CGPA 8.0 • Shortlisted</text>
+
+  <rect x="416" y="260" width="288" height="34" rx="6" fill="#1e293b" />
+  <text x="428" y="282" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#ffffff" font-weight="700">Candidate #1052 • CGPA 8.2 • Shortlisted</text>
+
+  <text x="54" y="380" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif" font-size="11" fill="#64748b" font-weight="600">React.js  •  Node.js  •  MySQL  •  REST APIs  •  Placement Workflow Automation</text>
+</svg>

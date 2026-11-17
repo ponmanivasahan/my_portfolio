@@ -1,7 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Mail, ArrowUp, Code2, Globe } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from './Icons';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from './Icons';
 import { siteConfig } from '../../config/siteConfig';
 import { smoothScrollTo } from '../../utils/scroll';
 
@@ -11,13 +11,13 @@ export const Footer: React.FC = () => {
   };
 
   const navLinks = [
+    { name: 'Projects', href: '#projects', id: 'projects' },
     { name: 'About', href: '#about', id: 'about' },
     { name: 'Skills', href: '#skills', id: 'skills' },
-    { name: 'Projects', href: '#projects', id: 'projects' },
-    { name: 'Academic Work', href: '#academic', id: 'academic' },
-    { name: 'Developer Journey', href: '#journey', id: 'journey' },
+    { name: 'Journey', href: '#journey', id: 'journey' },
+    { name: 'Achievements', href: '#achievements', id: 'achievements' },
     { name: 'Education', href: '#education', id: 'education' },
-    { name: 'GitHub Sync', href: '#github', id: 'github' },
+    { name: 'Workspace', href: '#setup', id: 'setup' },
     { name: 'Contact Form', href: '#contact', id: 'contact' },
   ];
 
@@ -36,7 +36,13 @@ export const Footer: React.FC = () => {
   });
 
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 transition-colors">
+    <motion.footer
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true }}
+      transition={{ duration: 0.5, ease: 'easeOut' }}
+      className="border-t border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 transition-colors"
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-2">
           {/* Brand Info */}
@@ -91,6 +97,22 @@ export const Footer: React.FC = () => {
                   className="flex items-center justify-center origin-center"
                 >
                   <LinkedinIcon className="w-4 h-4" />
+                </motion.div>
+              </a>
+
+              <a
+                href={siteConfig.social.whatsapp}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Direct message on WhatsApp"
+                className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-400 transition-colors group"
+              >
+                <motion.div
+                  {...autoRotate(8.5)}
+                  whileHover={{ scale: 1.25 }}
+                  className="flex items-center justify-center origin-center"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
                 </motion.div>
               </a>
 
@@ -203,6 +225,6 @@ export const Footer: React.FC = () => {
           </button>
         </div>
       </div>
-    </footer>
+    </motion.footer>
   );
 };

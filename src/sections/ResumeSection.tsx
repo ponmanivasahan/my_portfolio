@@ -71,7 +71,7 @@ export const ResumeSection: React.FC = () => {
               Professional Summary
             </h3>
             <p className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-300 leading-relaxed">
-              Full-Stack Developer and B.Tech student at Bannari Amman Institute of Technology with an 8.0 CGPA. Proven experience architecting and deploying end-to-end web applications including Mosh Automation (moshautomation.com) with customer portals, Razorpay payments, and automated billing. Ranked 70th in CCBP 4.0 DSA Challenge. Skilled in React.js, TypeScript, Node.js, Express, MySQL, and Flutter with strong foundations in object-oriented programming and algorithmic efficiency.
+              Full-Stack Developer and B.Tech student at Bannari Amman Institute of Technology with an 8.06 CGPA. Proven experience architecting and deploying end-to-end web applications including Mosh Automation (moshautomation.com) with customer portals, Razorpay payments, and automated billing. Ranked 70th in CCBP 4.0 DSA Challenge. Skilled in React.js, TypeScript, Node.js, Express, MySQL, and Flutter with strong foundations in object-oriented programming and algorithmic efficiency.
             </p>
           </div>
 
@@ -194,7 +194,7 @@ export const ResumeSection: React.FC = () => {
                 </div>
               </div>
               <div className="text-right">
-                <span className="font-black text-blue-600 dark:text-blue-400">CGPA: 8.0 / 10.0</span>
+                <span className="font-black text-blue-600 dark:text-blue-400">CGPA: 8.06 / 10.0</span>
                 <div className="text-xs font-bold text-slate-500">Tamil Nadu, India</div>
               </div>
             </div>
