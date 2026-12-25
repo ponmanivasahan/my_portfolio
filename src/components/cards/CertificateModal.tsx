@@ -1,4 +1,5 @@
 import React, { useEffect } from 'react';
+import { createPortal } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ExternalLink, FileText, CheckCircle, Calendar, ShieldCheck } from 'lucide-react';
 import type { Certification } from '../../data/certifications';
@@ -25,9 +26,9 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
 
   if (!certificate) return null;
 
-  return (
+  return createPortal(
     <AnimatePresence>
-      <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 overflow-y-auto font-bold">
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 overflow-y-auto font-bold">
         {/* Backdrop */}
         <motion.div
           initial={{ opacity: 0 }}
@@ -43,7 +44,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.94, y: 20 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="relative w-full max-w-4xl max-h-[92vh] bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden z-10 flex flex-col font-bold"
+          className="relative w-full max-w-3xl max-h-[88vh] bg-white dark:bg-slate-900 rounded-3xl border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden z-10 flex flex-col font-bold"
         >
           {/* Modal Header */}
           <div className="sticky top-0 z-10 flex items-center justify-between p-4 sm:p-6 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 gap-2">
@@ -151,6 +152,7 @@ export const CertificateModal: React.FC<CertificateModalProps> = ({ certificate,
           </div>
         </motion.div>
       </div>
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   );
 };
