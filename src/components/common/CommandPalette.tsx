@@ -7,14 +7,15 @@ import {
   Code2,
   GraduationCap,
   Award,
-  Terminal,
   Send,
   FileText,
   ExternalLink,
   Laptop,
+  Mail,
 } from 'lucide-react';
 import { smoothScrollTo } from '../../utils/scroll';
 import { siteConfig } from '../../config/siteConfig';
+import { getMailtoUrl } from '../../config/contact';
 
 interface CommandPaletteProps {
   isOpen: boolean;
@@ -80,7 +81,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     {
       id: 'nav-projects',
       title: 'Featured Projects Showcase',
-      subtitle: 'Mosh Automation, Tripzo, AI Telecaller, and more',
+      subtitle: 'Mosh Automation & TripZo Transportation Management',
       icon: <FolderGit2 className="w-4 h-4 text-indigo-500" />,
       action: () => scrollTo('projects'),
       category: 'Navigation',
@@ -98,14 +99,6 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
       title: 'Project: Tripzo Transport Management',
       subtitle: 'Fleet dispatch, OTP attendance, and driver workflows',
       icon: <FolderGit2 className="w-4 h-4 text-cyan-500" />,
-      action: () => scrollTo('projects'),
-      category: 'Projects',
-    },
-    {
-      id: 'nav-academic',
-      title: 'Academic & Practical Projects',
-      subtitle: 'Data structures, BFS/DFS algorithms, and Python systems',
-      icon: <Terminal className="w-4 h-4 text-purple-500" />,
       action: () => scrollTo('projects'),
       category: 'Projects',
     },
@@ -188,10 +181,21 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({ isOpen, onClose,
     {
       id: 'ext-whatsapp',
       title: 'Chat on WhatsApp',
-      subtitle: 'Open direct conversation with Ponmanivasahan',
+      subtitle: 'Open direct conversation with Ponmanivasahan (+91 6384862244)',
       icon: <ExternalLink className="w-4 h-4 text-emerald-500" />,
       action: () => {
         window.open(siteConfig.whatsapp.getLink(), '_blank', 'noopener,noreferrer');
+        onClose();
+      },
+      category: 'Links',
+    },
+    {
+      id: 'ext-email',
+      title: 'Compose Email',
+      subtitle: 'Open email client for vasupks01@gmail.com',
+      icon: <Mail className="w-4 h-4 text-blue-500" />,
+      action: () => {
+        window.location.href = getMailtoUrl();
         onClose();
       },
       category: 'Links',

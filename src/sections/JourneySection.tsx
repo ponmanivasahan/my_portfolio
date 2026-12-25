@@ -19,8 +19,8 @@ export const JourneySection: React.FC = () => {
           <motion.div
             initial={{ scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.0, ease: 'easeOut' }}
+            viewport={{ once: false, amount: 0.05 }}
+            transition={{ duration: 0.8, ease: 'easeOut' }}
             style={{ originY: 0 }}
             className="absolute left-4 sm:left-1/2 top-4 bottom-4 -translate-x-1/2 w-0.5 bg-gradient-to-b from-blue-500 via-indigo-500 to-sky-400 opacity-60 rounded-full"
           />
@@ -32,10 +32,10 @@ export const JourneySection: React.FC = () => {
               return (
                 <motion.div
                   key={milestone.id}
-                  initial={{ opacity: 0, x: isEven ? 25 : -25, y: 15 }}
+                  initial={{ opacity: 0, x: isEven ? 30 : -30, y: 20 }}
                   whileInView={{ opacity: 1, x: 0, y: 0 }}
-                  viewport={{ once: true, margin: '-40px' }}
-                  transition={{ duration: 0.45, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
+                  viewport={{ once: false, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: (idx % 2) * 0.1, ease: [0.22, 1, 0.36, 1] }}
                   className={`relative flex flex-col sm:flex-row items-start ${
                     isEven ? 'sm:flex-row-reverse' : ''
                   } gap-2`}
@@ -44,8 +44,8 @@ export const JourneySection: React.FC = () => {
                   <motion.div
                     initial={{ scale: 0 }}
                     whileInView={{ scale: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.3, delay: idx * 0.08 + 0.1 }}
+                    viewport={{ once: false, amount: 0.2 }}
+                    transition={{ duration: 0.3, delay: (idx % 2) * 0.1 + 0.08 }}
                     className="absolute left-4 sm:left-1/2 -translate-x-1/2 w-8 h-8 rounded-full bg-white dark:bg-slate-900 border-2 border-blue-600 dark:border-blue-400 flex items-center justify-center text-blue-600 dark:text-blue-400 z-10 font-bold shadow-sm"
                   >
                     {milestone.highlight ? (

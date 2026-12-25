@@ -1,26 +1,17 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
+import { motion, useScroll } from 'framer-motion';
 
 export const ScrollProgress: React.FC = () => {
-  const [progress, setProgress] = useState(0);
-
-  useEffect(() => {
-    const handleScroll = () => {
-      const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      if (totalHeight > 0) {
-        const currentProgress = (window.scrollY / totalHeight) * 100;
-        setProgress(currentProgress);
-      }
-    };
-
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+  const { scrollYProgress } = useScroll();
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-50 h-1 bg-transparent pointer-events-none">
-      <div
-        className="h-full bg-gradient-to-r from-blue-600 via-indigo-500 to-blue-400 transition-all duration-150 ease-out"
-        style={{ width: `${progress}%` }}
+    <div className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none">
+      <motion.div
+        className="h-full bg-gradient-to-r from-teal-400 via-cyan-400 to-blue-500 shadow-[0_0_12px_rgba(45,212,191,0.6)]"
+        style={{
+          scaleX: scrollYProgress,
+          transformOrigin: '0%',
+        }}
       />
     </div>
   );

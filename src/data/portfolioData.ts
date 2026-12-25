@@ -20,7 +20,7 @@ export const projectsData: Project[] = [
     status: 'Completed',
     category: 'fullstack',
     isFeatured: true,
-    image: '/projects/mosh-automation.svg',
+    image: '/projects/mosh-automation.jpg',
     description:
       'A comprehensive full-stack automation platform built for smart water-level monitoring and industrial pump/motor automation with customer and administrative portals.',
     longDescription:
@@ -60,10 +60,10 @@ export const projectsData: Project[] = [
     id: 'tripzo-tms',
     title: 'Tripzo / Transport Management System',
     subtitle: 'Enterprise Fleet Booking, Driver Workflows & OTP Attendance',
-    status: 'In Progress',
+    status: 'Completed',
     category: 'mobile',
     isFeatured: true,
-    image: '/projects/tripzo-tms.svg',
+    image: '/projects/tripzo-tms.jpg',
     description:
       'A multi-role mobile transportation management platform designed to automate vehicle bookings, driver duty allocation, OTP verification, and daily transit logistics.',
     longDescription:
@@ -92,175 +92,7 @@ export const projectsData: Project[] = [
     metrics: [
       { label: 'Platform', value: 'Flutter Cross-Platform' },
       { label: 'Security', value: 'OTP & QR Verified' },
-      { label: 'Stage', value: 'Active Development' },
-    ],
-  },
-  {
-    id: 'timezo',
-    title: 'Timezo',
-    subtitle: 'Smart Schedule & Operational Time Management Concept',
-    status: 'Concept',
-    category: 'concept',
-    isFeatured: false,
-    image: '/projects/timezo.svg',
-    description:
-      'A sleek, minimalist time and schedule management application concept designed to eliminate scheduling friction and streamline team operational workflows.',
-    longDescription:
-      'Timezo is conceptualized to solve calendar fragmentation and focus decay. It provides intelligent time blocking, dynamic priority allocation, milestone tracking, and unified sprint schedules for developers and technical teams.',
-    problem:
-      'Modern developers juggle fragmented tools for tasks, calendar events, and operational reminders, resulting in missed deadlines and cognitive overload.',
-    solution:
-      'A unified, highly visual dashboard with priority matrices, smart time-slot recommendations, task duration telemetry, and automated calendar notifications.',
-    features: [
-      'Dynamic schedule builder with visual time blocking',
-      'Eisenhower priority matrix integration',
-      'Sprint milestone progress indicators',
-      'Automated notification reminders for critical deadlines',
-      'Exportable agenda summaries and productivity metrics',
-    ],
-    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'Framer Motion'],
-    myContribution:
-      'Researched scheduling friction points, designed interactive prototypes, and engineered responsive frontend dashboard views with TypeScript and Tailwind CSS.',
-    challenges: [
-      'Designing an intuitive drag-and-drop schedule planner that stays lightweight on mobile screens.',
-    ],
-    metrics: [
-      { label: 'Type', value: 'Product Concept' },
-      { label: 'UI Style', value: 'Minimalist & Clean' },
-    ],
-  },
-  {
-    id: 'ai-telecaller',
-    title: 'AI Telecaller',
-    subtitle: 'Intelligent Inbound & Outbound Calling System Architecture',
-    status: 'Concept',
-    category: 'ai',
-    isFeatured: true,
-    image: '/projects/ai-telecaller.svg',
-    description:
-      'An AI-powered voice agent system concept designed to automate high-volume inbound inquiries and outbound customer engagement using text-to-speech and NLP.',
-    longDescription:
-      'AI Telecaller combines voice synthesis models and conversational intelligence to handle repetitive telecalling workflows like verification calls, event reminders, customer surveys, and initial customer support triage without human latency.',
-    problem:
-      'Manual telecalling centers incur high staffing costs, experience operator fatigue, and suffer from inconsistent communication quality during peak call campaigns.',
-    solution:
-      'Constructed a prototype architecture linking React client dashboards with Python/PyTorch voice processing pipelines and Node.js call queue dispatchers for natural automated calling.',
-    features: [
-      'Automated outbound calling campaign scheduler',
-      'Speech-to-text transcription and natural voice synthesis',
-      'Context-aware conversational dialogue state manager',
-      'Real-time call status and response sentiment logging',
-      'Interactive web dashboard for campaign analytics and recordings',
-    ],
-    technologies: ['React.js', 'Node.js', 'Python', 'PyTorch', 'MySQL', 'WebSockets', 'REST APIs'],
-    githubUrl: 'https://github.com/ponmanivasahan/tts_frontend',
-    myContribution:
-      'Developed the frontend telemetry dashboard in React, researched text-to-speech (TTS) models in Python/PyTorch, and built the audio queue communication layer.',
-    challenges: [
-      'Minimizing roundtrip latency between user audio stream ingestion, neural inference, and synthetic speech playback.',
-    ],
-    metrics: [
-      { label: 'Domain', value: 'Conversational AI / TTS' },
-      { label: 'Core Stack', value: 'React + Node + PyTorch' },
-    ],
-  },
-  {
-    id: 'academic-projects',
-    title: 'Academic Projects & Algorithms',
-    subtitle: 'Data Structures, Graph Traversals & Systems Programming in Python/C++',
-    status: 'Completed',
-    category: 'academic',
-    isFeatured: true,
-    image: '/projects/academic-projects.svg',
-    description:
-      'Verified academic implementations of foundational computer science principles: custom Stack, Queue, Linked Lists, Graph BFS/DFS traversal engines, and directory indexing systems.',
-    longDescription:
-      'A curated repository of practical systems programming and algorithmic problem-solving projects completed as part of the B.Tech curriculum at Bannari Amman Institute of Technology and competitive programming challenges. Includes custom memory-managed linked lists, graph traversal engines with connected component discovery, student record persistence systems, and 50+ optimized algorithmic implementations.',
-    problem:
-      'Understanding theoretical computer science requires hands-on implementation from scratch without relying on high-level standard library shortcuts to master pointer manipulation, time complexity trade-offs, and memory layouts.',
-    solution:
-      'Engineered custom object-oriented data structures and algorithmic suites in Python and C++ with automated unit test suites, complexity benchmarks, and persistent file-based indexing.',
-    features: [
-      'Custom Stack (LIFO) and Queue (FIFO) with dynamic resizing and boundary checks',
-      'Singly and Doubly Linked List engines with cycle detection and list reversal',
-      'Graph BFS and DFS traversal algorithms with adjacency list representations',
-      'Student Grade Management System with file I/O persistence',
-      'Phone Directory Indexer with binary search and prefix matching',
-      'Benchmarked 50+ algorithmic problem sets optimizing for O(1) and O(n log n)',
-    ],
-    technologies: ['Python', 'C++', 'Data Structures', 'Graph Algorithms', 'OOP', 'File I/O'],
-    githubUrl: 'https://github.com/ponmanivasahan',
-    myContribution:
-      'Designed and implemented all algorithms and data structures from scratch, benchmarked execution times, and authored documentation on time/space asymptotic complexity.',
-    challenges: [
-      'Handling edge cases in node pointer reversal and cycle prevention in doubly linked lists.',
-      'Preventing recursion stack overflow in deep graph DFS traversals by implementing iterative equivalents.',
-    ],
-    metrics: [
-      { label: 'DSA Ranking', value: '70th in CCBP 4.0' },
-      { label: 'Languages', value: 'Python 3.x & C++17' },
-      { label: 'Problems Solved', value: '50+ Algorithmic Sets' },
-    ],
-  },
-  {
-    id: 'smart-job-portal',
-    title: 'Smart Job Portal',
-    subtitle: 'Campus Recruitment & Candidate Skill Match Platform',
-    status: 'Idea',
-    category: 'concept',
-    isFeatured: false,
-    image: '/projects/smart-job-portal.svg',
-    description:
-      'A targeted student placement portal concept linking university talent with prospective recruiters through verified skill assessments and algorithmic profile matching.',
-    longDescription:
-      'The Smart Job Portal addresses the campus recruitment gap by providing college placement cells with automated student credential verification, company criteria filters, and direct application tracking pipelines.',
-    problem:
-      'Recruiters sift through hundreds of unverified resumes while college placement offices struggle with spreadsheet-based student eligibility tracking.',
-    solution:
-      'A structured platform where students maintain verified academic profiles and coding badges, and recruiters apply granular GPA, tech stack, and certification filters.',
-    features: [
-      'Student profile builder with verified GPA and project showcases',
-      'Recruiter recruitment drive management and criteria filtering',
-      'Application tracking with automated shortlisting notifications',
-      'Interview round scheduling and status notifications',
-    ],
-    technologies: ['React.js', 'Node.js', 'MySQL', 'REST APIs', 'Tailwind CSS'],
-    myContribution:
-      'Conceptualized the system workflow, drafted database entity relationship diagrams, and specified recruiter eligibility filtering logic.',
-    metrics: [
-      { label: 'Target', value: 'Campus Placements' },
-      { label: 'Focus', value: 'Skill Verification' },
-    ],
-  },
-  {
-    id: 'codefolio-2',
-    title: 'Codefolio 2.0',
-    subtitle: 'Next-Generation Verified Developer Identity Platform',
-    status: 'Concept',
-    category: 'concept',
-    isFeatured: false,
-    image: '/projects/codefolio.svg',
-    description:
-      'A product concept and pitch architecture for an interactive developer portfolio platform that automatically synchronizes GitHub code commits, badges, and project metrics.',
-    longDescription:
-      'Codefolio 2.0 rethinks the static resume by converting real Git commits, pull requests, and deployed live URLs into an interactive proof-of-work dashboard tailored for technical recruiters.',
-    problem:
-      'Traditional resumes fail to showcase true software engineering ability, code quality, and progressive problem-solving skills.',
-    solution:
-      'Created an identity framework with automated GitHub telemetry, verified milestone badges, live demo embeds, and recruiter analytics.',
-    features: [
-      'Automated GitHub repo and language breakdown sync',
-      'Verified milestone badge credentials',
-      'Embedded responsive live project previews',
-      'One-click PDF resume generator from live portfolio data',
-    ],
-    technologies: ['React.js', 'TypeScript', 'Tailwind CSS', 'GitHub REST API'],
-    githubUrl: 'https://github.com/ponmanivasahan/codefolio',
-    myContribution:
-      'Created the product pitch deck, UI mockups, and client-side GitHub telemetry integration prototype.',
-    metrics: [
-      { label: 'Concept', value: 'Developer Identity' },
-      { label: 'Format', value: 'Pitch Deck & Prototype' },
+      { label: 'Status', value: 'Live in Production' },
     ],
   },
 ];

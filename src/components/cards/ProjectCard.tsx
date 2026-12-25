@@ -40,12 +40,12 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project, onOpenDetails
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 25 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      whileHover={{ y: -6 }}
-      transition={{ duration: 0.45, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
-      className="group relative flex flex-col justify-between p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400/80 dark:hover:border-blue-500/70 shadow-sm hover:shadow-md transition-all duration-300 font-bold"
+      initial={{ opacity: 0, y: 35, scale: 0.96 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.15 }}
+      whileHover={{ y: -8, scale: 1.01 }}
+      transition={{ duration: 0.5, delay: index * 0.1, ease: [0.22, 1, 0.36, 1] }}
+      className="group relative flex flex-col justify-between p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400/80 dark:hover:border-blue-500/70 shadow-sm hover:shadow-xl transition-all duration-300 font-bold"
     >
       <div>
         {/* Project Screenshot / Visual Preview Banner */}

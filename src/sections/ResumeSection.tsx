@@ -129,7 +129,9 @@ export const ResumeSection: React.FC = () => {
                   <span className="font-black text-slate-900 dark:text-white">
                     Tripzo — Transportation & Fleet Management Solution
                   </span>
-                  <span className="text-slate-500 text-xs font-bold">Active Development</span>
+                  <span className="text-emerald-600 dark:text-emerald-400 text-xs font-black">
+                    Completed • Live
+                  </span>
                 </div>
                 <p className="text-xs font-bold text-slate-600 dark:text-slate-400 leading-relaxed">
                   Engineered cross-platform mobile application with Flutter and Dart, backed by Node.js and MySQL. Implemented driver duty schedules, vehicle bookings, and OTP-verified attendance.

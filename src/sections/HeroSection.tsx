@@ -4,12 +4,12 @@ import {
   Download,
   ArrowRight,
   Mail,
-  Sparkles,
   CheckCircle,
   ExternalLink,
 } from 'lucide-react';
-import { GithubIcon, LinkedinIcon } from '../components/common/Icons';
+import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '../components/common/Icons';
 import { siteConfig } from '../config/siteConfig';
+import { contactConfig, getWhatsAppUrl, getMailtoUrl } from '../config/contact';
 import { smoothScrollTo } from '../utils/scroll';
 import profileImg from '../assets/profile.png';
 
@@ -114,10 +114,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isLoaded = true }) => 
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>{siteConfig.personal.status}</span>
               </div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
-                <Sparkles className="w-3.5 h-3.5 text-blue-500" />
-                <span>Bannari Amman Institute of Technology</span>
-              </div>
+              
             </motion.div>
 
             {/* Main Greeting & Name with Character Animation */}
@@ -234,7 +231,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isLoaded = true }) => 
                 <motion.a
                   whileHover={{ y: -3, scale: 1.06 }}
                   whileTap={{ scale: 0.95 }}
-                  href={siteConfig.social.github}
+                  href={contactConfig.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="GitHub Profile"
@@ -245,7 +242,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isLoaded = true }) => 
                 <motion.a
                   whileHover={{ y: -3, scale: 1.06 }}
                   whileTap={{ scale: 0.95 }}
-                  href={siteConfig.social.linkedin}
+                  href={contactConfig.linkedinUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label="LinkedIn Profile"
@@ -256,8 +253,21 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ isLoaded = true }) => 
                 <motion.a
                   whileHover={{ y: -3, scale: 1.06 }}
                   whileTap={{ scale: 0.95 }}
-                  href={siteConfig.social.email}
-                  aria-label="Email Ponmanivasahan"
+                  href={getWhatsAppUrl()}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Chat directly on WhatsApp"
+                  title="Chat directly on WhatsApp"
+                  className="p-2 rounded-xl text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-emerald-500 hover:border-emerald-500/40 transition-colors"
+                >
+                  <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                </motion.a>
+                <motion.a
+                  whileHover={{ y: -3, scale: 1.06 }}
+                  whileTap={{ scale: 0.95 }}
+                  href={getMailtoUrl()}
+                  aria-label="Send direct email to vasupks01@gmail.com"
+                  title="Send direct email"
                   className="p-2 rounded-xl text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-300 transition-colors"
                 >
                   <Mail className="w-4 h-4" />

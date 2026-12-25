@@ -44,11 +44,11 @@ export const SkillCard: React.FC<SkillCardProps> = ({ skill, index = 0 }) => {
   return (
     <motion.div
       layout
-      initial={{ opacity: 0, y: 15 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-20px' }}
-      whileHover={{ y: -4 }}
-      transition={{ duration: 0.3, delay: (index % 12) * 0.03 }}
+      initial={{ opacity: 0, y: 22, scale: 0.95 }}
+      whileInView={{ opacity: 1, y: 0, scale: 1 }}
+      viewport={{ once: false, amount: 0.1 }}
+      whileHover={{ y: -6, scale: 1.02 }}
+      transition={{ duration: 0.35, delay: (index % 6) * 0.04, ease: [0.22, 1, 0.36, 1] }}
       className="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-600 shadow-sm transition-all group font-bold"
     >
       <div className="flex items-center justify-between gap-2 mb-2">

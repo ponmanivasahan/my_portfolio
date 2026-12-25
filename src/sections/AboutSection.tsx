@@ -137,10 +137,10 @@ export const AboutSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Main Story Narrative Card */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 35, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7 space-y-4"
           >
             <div className="relative group p-7 sm:p-9 rounded-3xl bg-slate-900/90 backdrop-blur-xl border border-slate-800/80 hover:border-teal-500/40 shadow-2xl transition-all duration-300 space-y-5 font-bold">
@@ -248,15 +248,15 @@ export const AboutSection: React.FC = () => {
                 {metrics.map((metric, i) => (
                   <motion.div
                     key={metric.label}
-                    initial={{ opacity: 0, scale: 0.85, y: 15 }}
+                    initial={{ opacity: 0, scale: 0.88, y: 18 }}
                     whileInView={{ opacity: 1, scale: 1, y: 0 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false, amount: 0.2 }}
                     transition={{
                       duration: 0.45,
-                      delay: 0.15 + i * 0.08,
+                      delay: 0.08 + i * 0.06,
                       ease: [0.22, 1, 0.36, 1],
                     }}
-                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileHover={{ y: -4, scale: 1.04 }}
                     className={`p-3 rounded-2xl bg-slate-800/60 border border-slate-800 transition-all duration-300 cursor-default ${metric.border}`}
                   >
                     <div className="text-xl sm:text-2xl font-black">
@@ -276,10 +276,10 @@ export const AboutSection: React.FC = () => {
 
           {/* What Drives Me Column */}
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: '-60px' }}
-            transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            initial={{ opacity: 0, y: 35, scale: 0.98 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 space-y-2 font-bold"
           >
             <div className="relative group p-6 sm:p-7 rounded-3xl bg-slate-900/90 backdrop-blur-xl border border-slate-800/80 hover:border-blue-500/40 shadow-2xl transition-all duration-300 font-bold">
@@ -307,10 +307,10 @@ export const AboutSection: React.FC = () => {
                     key={item.title}
                     initial={{ opacity: 0, x: 25, scale: 0.96 }}
                     whileInView={{ opacity: 1, x: 0, scale: 1 }}
-                    viewport={{ once: true }}
+                    viewport={{ once: false, amount: 0.15 }}
                     transition={{
-                      duration: 0.45,
-                      delay: 0.15 + index * 0.08,
+                      duration: 0.4,
+                      delay: 0.08 + index * 0.06,
                       ease: [0.22, 1, 0.36, 1],
                     }}
                     whileHover={{ x: 6, scale: 1.01 }}

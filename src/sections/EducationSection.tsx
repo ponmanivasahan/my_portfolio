@@ -49,7 +49,7 @@ export const EducationSection: React.FC = () => {
           <motion.div
             initial={shouldReduceMotion ? { scaleY: 1 } : { scaleY: 0 }}
             whileInView={{ scaleY: 1 }}
-            viewport={{ once: true }}
+            viewport={{ once: false, amount: 0.1 }}
             transition={{ duration: 0.9, ease: 'easeOut' }}
             style={{ originY: 0 }}
             className="absolute left-0 top-6 bottom-6 w-0.5 bg-gradient-to-b from-blue-600 via-indigo-600 to-emerald-500 rounded-full"
@@ -58,18 +58,18 @@ export const EducationSection: React.FC = () => {
           {academicRecords.map((item, index) => (
             <motion.div
               key={item.id}
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true, margin: '-50px' }}
-              transition={{ duration: 0.5, delay: index * 0.18, ease: [0.22, 1, 0.36, 1] }}
+              initial={{ opacity: 0, x: -28, scale: 0.97 }}
+              whileInView={{ opacity: 1, x: 0, scale: 1 }}
+              viewport={{ once: false, amount: 0.2 }}
+              transition={{ duration: 0.5, delay: (index % 3) * 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="relative"
             >
               {/* Timeline Milestone Node */}
               <motion.div
                 initial={{ scale: 0 }}
                 whileInView={{ scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.35, delay: index * 0.18 + 0.1 }}
+                viewport={{ once: false, amount: 0.2 }}
+                transition={{ duration: 0.35, delay: (index % 3) * 0.1 + 0.08 }}
                 className={`absolute -left-[20px] sm:-left-[22px] top-6 flex items-center justify-center w-10 h-10 sm:w-11 sm:h-11 rounded-full ${getNodeColor(
                   item.levelBadge
                 )}`}

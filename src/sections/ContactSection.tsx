@@ -18,6 +18,7 @@ import {
 import { GithubIcon, LinkedinIcon, WhatsAppIcon } from '../components/common/Icons';
 import { SectionHeading } from '../components/common/SectionHeading';
 import { siteConfig } from '../config/siteConfig';
+import { contactConfig, getWhatsAppUrl, getMailtoUrl } from '../config/contact';
 import { triggerConfetti } from '../utils/confetti';
 import {
   sanitizeInput,
@@ -174,27 +175,45 @@ export const ContactSection: React.FC = () => {
           },
           publicKey
         );
-      } else {
-        // Fallback for development / mock preview without real EmailJS keys
-        await new Promise((resolve) => setTimeout(resolve, 800));
-        console.info(
-          '[Security] EmailJS environment variables not configured. Simulated secure dispatch in preview mode.'
+
+        // Mark successful submission
+        lastSubmissionRef.current = {
+          fingerprint: currentFingerprint,
+          timestamp: Date.now(),
+        };
+        setCooldownRemaining(COOLDOWN_SECONDS);
+
+        setStatus('success');
+        setStatusMessage(
+          'Thank you! Your message has been sent successfully. Ponmanivasahan will get back to you shortly.'
         );
+        setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
+        triggerConfetti();
+      } else {
+        // Direct mailto dispatch when EmailJS keys are not configured
+        const formattedBody = [
+          `Name: ${sanitizedPayload.name}`,
+          `Email: ${sanitizedPayload.email}`,
+          '',
+          'Message:',
+          sanitizedPayload.message,
+        ].join('\n');
+
+        const mailtoUrl = getMailtoUrl(sanitizedPayload.subject, formattedBody);
+        window.location.href = mailtoUrl;
+
+        lastSubmissionRef.current = {
+          fingerprint: currentFingerprint,
+          timestamp: Date.now(),
+        };
+        setCooldownRemaining(COOLDOWN_SECONDS);
+
+        setStatus('success');
+        setStatusMessage(
+          `Your email app is opening to send this message to ${contactConfig.email}. Please hit Send in your mail client to complete delivery.`
+        );
+        setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
       }
-
-      // Mark successful submission
-      lastSubmissionRef.current = {
-        fingerprint: currentFingerprint,
-        timestamp: Date.now(),
-      };
-      setCooldownRemaining(COOLDOWN_SECONDS);
-
-      setStatus('success');
-      setStatusMessage(
-        'Thank you! Your message has been sent successfully. Ponmanivasahan will get back to you shortly.'
-      );
-      setFormData({ name: '', email: '', subject: '', message: '', honeypot: '' });
-      triggerConfetti();
     } catch (err: unknown) {
       console.error('[EmailJS error]:', err);
       setStatus('error');
@@ -224,10 +243,10 @@ export const ContactSection: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-2 max-w-6xl mx-auto">
           {/* Left Column: Direct Contact Info */}
           <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
+            initial={{ opacity: 0, x: -30, scale: 0.98 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-5 space-y-2"
           >
             <div className="p-7 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-4 font-bold">
@@ -251,51 +270,70 @@ export const ContactSection: React.FC = () => {
                         Email Address
                       </div>
                       <a
-                        href={`mailto:${siteConfig.personal.email}`}
+                        href={getMailtoUrl()}
                         className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white hover:text-blue-600 dark:hover:text-blue-400"
                       >
-                        {siteConfig.personal.email}
+                        {contactConfig.email}
                       </a>
                     </div>
                   </div>
-                  <button
-                    onClick={copyEmail}
-                    className="p-2 rounded-xl text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
-                    title="Copy email to clipboard"
-                  >
-                    {copiedEmail ? (
-                      <CheckCircle className="w-4 h-4 text-emerald-500" />
-                    ) : (
-                      <Copy className="w-4 h-4" />
-                    )}
-                  </button>
+                  <div className="flex items-center gap-1.5 shrink-0">
+                    <a
+                      href={getMailtoUrl()}
+                      className="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition-all shadow-sm cursor-pointer"
+                      title="Compose Email"
+                      aria-label="Compose email to vasupks01@gmail.com"
+                    >
+                      <span>Compose</span>
+                      <ExternalLink className="w-3 h-3" />
+                    </a>
+                    <button
+                      onClick={copyEmail}
+                      className="p-2 rounded-xl text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-700 transition-colors cursor-pointer"
+                      title="Copy email to clipboard"
+                    >
+                      {copiedEmail ? (
+                        <CheckCircle className="w-4 h-4 text-emerald-500" />
+                      ) : (
+                        <Copy className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
                 </div>
 
                 {/* WhatsApp Direct Messaging */}
-                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-200/80 dark:border-emerald-800/80 gap-2">
+                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-950/40 border border-emerald-800/80 gap-2">
                   <div className="flex items-center gap-2">
-                    <div className="p-2 rounded-xl bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300">
-                      <WhatsAppIcon className="w-4 h-4 text-[#25D366]" />
+                    <div className="p-2 rounded-xl bg-emerald-900/60 text-emerald-300">
+                      <WhatsAppIcon className="w-5 h-5 text-[#25D366]" />
                     </div>
                     <div>
-                      <div className="text-[10px] font-black uppercase text-emerald-800 dark:text-emerald-300">
-                        Direct Messaging
+                      <div className="text-[10px] font-black uppercase text-emerald-300 flex items-center gap-1.5">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse" />
+                        <span>WhatsApp Direct</span>
                       </div>
-                      <div className="text-xs sm:text-sm font-bold text-slate-900 dark:text-white">
-                        WhatsApp Chat
-                      </div>
+                      <a
+                        href={getWhatsAppUrl()}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="text-xs sm:text-sm font-bold text-white hover:text-[#25D366] transition-colors"
+                      >
+                        +91 63848 62244
+                      </a>
                     </div>
                   </div>
-                  <a
-                    href={siteConfig.whatsapp.getLink()}
+                  <motion.a
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                    href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Direct message on WhatsApp"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#25D366] hover:bg-[#20ba59] text-white text-xs font-bold transition-all shadow-sm"
+                    aria-label="Direct message Ponmanivasahan on WhatsApp"
+                    className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-[#25D366] hover:bg-[#20ba59] active:bg-[#1da850] text-white text-xs font-black transition-all shadow-md shadow-[#25D366]/20 cursor-pointer"
                   >
                     <span>Chat</span>
                     <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                  </motion.a>
                 </div>
 
                 {/* Location Item */}
@@ -332,11 +370,11 @@ export const ContactSection: React.FC = () => {
                 <div className="text-xs font-black uppercase tracking-wider text-slate-500 mb-2">
                   Professional Profiles
                 </div>
-                <div className="grid grid-cols-3 gap-2">
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                   <motion.a
                     whileHover={{ y: -3, scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
-                    href={siteConfig.social.github}
+                    href={contactConfig.githubUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-800 dark:text-slate-200 transition-colors shadow-sm"
@@ -347,7 +385,7 @@ export const ContactSection: React.FC = () => {
                   <motion.a
                     whileHover={{ y: -3, scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
-                    href={siteConfig.social.linkedin}
+                    href={contactConfig.linkedinUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-blue-50 dark:bg-blue-950/50 hover:bg-blue-100 dark:hover:bg-blue-900/50 text-xs font-bold text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-800 transition-colors shadow-sm"
@@ -358,7 +396,7 @@ export const ContactSection: React.FC = () => {
                   <motion.a
                     whileHover={{ y: -3, scale: 1.03 }}
                     whileTap={{ scale: 0.96 }}
-                    href={siteConfig.whatsapp.getLink()}
+                    href={getWhatsAppUrl()}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Direct message on WhatsApp"
@@ -366,6 +404,16 @@ export const ContactSection: React.FC = () => {
                   >
                     <WhatsAppIcon className="w-4 h-4 shrink-0 text-[#25D366]" />
                     <span>WhatsApp</span>
+                  </motion.a>
+                  <motion.a
+                    whileHover={{ y: -3, scale: 1.03 }}
+                    whileTap={{ scale: 0.96 }}
+                    href={getMailtoUrl()}
+                    aria-label="Send email to Ponmanivasahan"
+                    className="flex items-center justify-center gap-1.5 py-2.5 px-2 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 text-xs font-bold text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-800 transition-colors shadow-sm"
+                  >
+                    <Mail className="w-4 h-4 shrink-0" />
+                    <span>Email</span>
                   </motion.a>
                 </div>
               </div>
@@ -390,10 +438,10 @@ export const ContactSection: React.FC = () => {
 
           {/* Right Column: Contact Form */}
           <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
+            initial={{ opacity: 0, x: 30, scale: 0.98 }}
+            whileInView={{ opacity: 1, x: 0, scale: 1 }}
+            viewport={{ once: false, amount: 0.15 }}
+            transition={{ duration: 0.55, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
             className="lg:col-span-7"
           >
             <div className="p-7 sm:p-9 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-bold">

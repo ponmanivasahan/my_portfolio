@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Mail, ArrowUp, Code2, Globe } from 'lucide-react';
 import { GithubIcon, LinkedinIcon, WhatsAppIcon } from './Icons';
 import { siteConfig } from '../../config/siteConfig';
+import { contactConfig, getWhatsAppUrl, getMailtoUrl } from '../../config/contact';
 import { smoothScrollTo } from '../../utils/scroll';
 
 export const Footer: React.FC = () => {
@@ -85,7 +86,7 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href={siteConfig.social.linkedin}
+                href={contactConfig.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn profile"
@@ -101,10 +102,11 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href={siteConfig.social.whatsapp}
+                href={getWhatsAppUrl()}
                 target="_blank"
                 rel="noopener noreferrer"
-                aria-label="Direct message on WhatsApp"
+                aria-label="Chat directly on WhatsApp"
+                title="Chat directly on WhatsApp"
                 className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:text-emerald-600 dark:hover:text-emerald-400 hover:border-emerald-400 transition-colors group"
               >
                 <motion.div
@@ -117,8 +119,9 @@ export const Footer: React.FC = () => {
               </a>
 
               <a
-                href={siteConfig.social.email}
-                aria-label="Send direct email"
+                href={getMailtoUrl()}
+                aria-label="Send email to vasupks01@gmail.com"
+                title="Send email to vasupks01@gmail.com"
                 className="p-2 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 hover:text-blue-600 dark:hover:text-blue-400 hover:border-blue-400 transition-colors group"
               >
                 <motion.div
@@ -203,7 +206,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom bar */}
-        <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-slate-400">
+        <div className="mt-8 pt-6 pb-10 border-t border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs font-bold text-slate-600 dark:text-slate-400">
           <p className="flex items-center gap-2 font-bold">
             Built with React 19, TypeScript, Vite & Tailwind CSS by{' '}
             <span className="font-black text-slate-800 dark:text-slate-200">

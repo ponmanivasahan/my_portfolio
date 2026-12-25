@@ -1,12 +1,14 @@
 import { useState, useEffect } from 'react';
+import { motion } from 'framer-motion';
 import { useTheme } from './hooks/useTheme';
 import { LoadingScreen } from './components/common/LoadingScreen';
 import { Navbar } from './components/common/Navbar';
 import { Footer } from './components/common/Footer';
 import { ScrollProgress } from './components/common/ScrollProgress';
 import { BackToTop } from './components/common/BackToTop';
-import { FloatingWhatsApp } from './components/common/FloatingWhatsApp';
+import { FloatingWhatsAppButton } from './components/common/FloatingWhatsAppButton';
 import { CommandPalette } from './components/common/CommandPalette';
+import { TechMarquee } from './components/common/TechMarquee';
 
 import { HeroSection } from './sections/HeroSection';
 import { ProjectsSection } from './sections/ProjectsSection';
@@ -37,7 +39,38 @@ export function App() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-teal-500/20 selection:text-teal-400 transition-colors duration-300">
+    <div className="min-h-screen bg-slate-950 text-slate-100 selection:bg-teal-500/20 selection:text-teal-400 transition-colors duration-300 relative overflow-x-hidden">
+      {/* Living Ambient Background Orbs that float softly across all scroll positions */}
+      <div className="fixed inset-0 pointer-events-none overflow-hidden z-0">
+        <motion.div
+          animate={{
+            x: [0, 40, -30, 0],
+            y: [0, -30, 30, 0],
+            scale: [1, 1.12, 0.95, 1],
+          }}
+          transition={{ repeat: Infinity, duration: 18, ease: 'easeInOut' }}
+          className="absolute -top-40 -left-40 w-[500px] h-[500px] rounded-full bg-teal-500/10 blur-[130px]"
+        />
+        <motion.div
+          animate={{
+            x: [0, -40, 30, 0],
+            y: [0, 40, -30, 0],
+            scale: [1, 0.95, 1.15, 1],
+          }}
+          transition={{ repeat: Infinity, duration: 22, ease: 'easeInOut' }}
+          className="absolute top-1/3 -right-40 w-[600px] h-[600px] rounded-full bg-blue-600/10 blur-[140px]"
+        />
+        <motion.div
+          animate={{
+            x: [0, 30, -40, 0],
+            y: [0, -35, 25, 0],
+            scale: [1, 1.1, 0.92, 1],
+          }}
+          transition={{ repeat: Infinity, duration: 20, ease: 'easeInOut' }}
+          className="absolute bottom-1/4 -left-40 w-[550px] h-[550px] rounded-full bg-indigo-600/10 blur-[135px]"
+        />
+      </div>
+
       {/* Initial Page Loading Experience */}
       <LoadingScreen onComplete={() => setIsLoaded(true)} />
 
@@ -52,7 +85,7 @@ export function App() {
       />
 
       {/* Main Content Sections (Strict Homepage Priority) */}
-      <main>
+      <main className="relative z-10">
         {/* 1. Hero Section */}
         <HeroSection isLoaded={isLoaded} />
 
@@ -86,7 +119,10 @@ export function App() {
 
       {/* Floating Interactive Controls */}
       <BackToTop />
-      <FloatingWhatsApp />
+      <FloatingWhatsAppButton />
+
+      {/* Fixed Bottom Auto-Scrolling Tech Stack Marquee */}
+      {isLoaded && <TechMarquee />}
 
       {/* Global Cmd+K / Ctrl+K Command Palette */}
       <CommandPalette

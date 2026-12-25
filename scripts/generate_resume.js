@@ -298,7 +298,7 @@ export async function generateResume(outputPath) {
       .fillColor(COLOR_MUTED)
       .text('Status: ', MARGIN_LEFT, doc.y, { continued: true })
       .font('Helvetica')
-      .text('In Progress (Active Development)    |    Architecture: ', { continued: true })
+      .text('Completed & Live (Production)    |    Architecture: ', { continued: true })
       .font('Helvetica')
       .text('Cross-Platform Mobile & REST Services', { continued: false });
 
@@ -395,16 +395,6 @@ export async function generateResume(outputPath) {
     ];
     teleBullets.forEach((bullet) => drawBullet(bullet));
 
-    // 5. ACADEMIC PROJECTS & PROBLEM SOLVING
-    drawSectionHeading('Academic Projects & Problem Solving');
-
-    const acadBullets = [
-      'Data Structures & Algorithms Repository: Implemented Stack, Queue, Linked Lists, BST, and Graph BFS/DFS traversal engines in Python/C++.',
-      'Directory Indexing & Student Grade System: Built search and indexing console application with hash tables and algorithmic record ranking.',
-      'Algorithmic Complexity Optimization: Solved 50+ timed programming challenges focusing on optimal asymptotic time and space complexity (O(1) lookups, O(n log n) sorting).',
-    ];
-    acadBullets.forEach((bullet) => drawBullet(bullet));
-
     // 6. EDUCATION
     drawSectionHeading('Education');
 
@@ -427,7 +417,7 @@ export async function generateResume(outputPath) {
       .font('Helvetica')
       .fontSize(9.5)
       .fillColor(COLOR_TEXT)
-      .text('Bachelor of Technology (B.Tech)    |    CGPA: 8.06 / 10.0    |    Expected Graduation: 2026', MARGIN_LEFT, doc.y);
+      .text('Bachelor of Technology (B.Tech)    |    CGPA: 8.06     |    Year Of Graduation: 2029', MARGIN_LEFT, doc.y);
 
     doc.moveDown(0.12);
 
