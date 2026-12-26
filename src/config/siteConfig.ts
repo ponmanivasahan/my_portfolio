@@ -48,9 +48,9 @@ export const siteConfig = {
     ],
   },
   emailjs: {
-    serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || '',
-    templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '',
-    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '',
+    serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || 'service_kw8c23k',
+    templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'template_bngm07m',
+    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || 'GVP7XfRBbZGXDOA0B',
   },
   resume: {
     fileName: 'Ponmanivasahan_T_Full_Stack_Developer_Resume.pdf',

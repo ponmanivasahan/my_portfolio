@@ -169,9 +169,11 @@ export const ContactSection: React.FC = () => {
           {
             from_name: sanitizedPayload.name,
             from_email: sanitizedPayload.email,
+            reply_to: sanitizedPayload.email,
             subject: sanitizedPayload.subject,
             message: sanitizedPayload.message,
             to_name: siteConfig.personal.name,
+            to_email: contactConfig.email,
           },
           publicKey
         );
